@@ -1,0 +1,795 @@
+/* [PÁGINA: CONSUMIDOR] Estilos exclusivos das telas do Consumidor: feed de cursos,
+   comunidade, FAQ, perfil e filtros. */
+
+.stat-number {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--green);
+    display: block;
+    margin-bottom: 4px;
+}
+
+
+/* Sections */
+.section {
+    padding: 24px 20px;
+    padding-bottom: 100px;
+}
+
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+
+.view-all {
+    color: var(--green);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+
+/* Course Cards */
+.course-grid {
+    display: grid;
+    gap: 16px;
+}
+
+
+.course-card {
+    background-color: var(--bg-card);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid var(--zinc-800);
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+
+.course-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(var(--brand-rgb), 0.2);
+}
+
+
+.course-thumbnail {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+
+.course-info {
+    padding: 16px;
+}
+
+
+.course-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+
+.course-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--gray);
+    font-size: 14px;
+}
+
+
+/* Post Cards */
+.post-card {
+    background-color: var(--bg-card);
+    border-radius: 12px;
+    margin-bottom: 16px;
+    border: 1px solid var(--zinc-800);
+}
+
+
+.post-header {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    gap: 12px;
+}
+
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--brand);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--on-brand);
+}
+
+
+.user-info {
+    flex: 1;
+}
+
+
+.user-name {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+
+.post-time {
+    color: var(--gray);
+    font-size: 13px;
+}
+
+
+.post-image {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+}
+
+
+.post-description {
+    padding: 16px;
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+
+.post-actions {
+    display: flex;
+    gap: 24px;
+    padding: 12px 16px;
+    border-top: 1px solid var(--zinc-800);
+}
+
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    color: var(--gray);
+    cursor: pointer;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+
+.action-btn:hover {
+    color: var(--text-primary);
+}
+
+
+.action-btn.liked {
+    color: var(--danger);
+}
+
+
+/* Profile */
+.profile-header {
+    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-hover) 100%);
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--on-brand);
+}
+
+
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: var(--white);
+    color: var(--brand);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    font-weight: 700;
+    margin: 0 auto 16px;
+    border: 4px solid var(--white);
+}
+
+
+.profile-name {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+
+.profile-level {
+    color: var(--on-brand);
+    font-size: 16px;
+}
+
+
+.profile-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding: 24px 20px;
+    background-color: var(--bg-darker);
+}
+
+
+.profile-stat {
+    text-align: center;
+}
+
+
+.profile-stat-number {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--green);
+    display: block;
+}
+
+
+.profile-stat-label {
+    color: var(--gray);
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+
+/* Filter Buttons */
+.filter-buttons {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0;
+    overflow-x: auto;
+    padding-bottom: 8px;
+}
+
+
+.filter-btn {
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: 1px solid var(--zinc-800);
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.3s;
+}
+
+
+.filter-btn:hover {
+    border-color: var(--green);
+}
+
+
+/* FAQ */
+.faq-item {
+    background-color: var(--bg-card);
+    border: 1px solid var(--zinc-800);
+    border-radius: 8px;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+
+.faq-question {
+    width: 100%;
+    padding: 16px;
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+
+.faq-question:hover {
+    background-color: var(--zinc-900);
+}
+
+
+.faq-answer {
+    padding: 0 16px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    color: var(--gray-light);
+    line-height: 1.6;
+}
+
+
+.faq-item.expanded .faq-answer {
+    max-height: 500px;
+    padding: 0 16px 16px 16px;
+}
+
+
+.faq-item.expanded .chevron {
+    transform: rotate(180deg);
+}
+
+
+.filter-btn.active {
+    background-color: var(--brand);
+    border-color: var(--green);
+    color: var(--on-brand);
+}
+
+.modal-meu-espaco {
+    max-width: 500px;
+    max-height: 88vh;
+    overflow-y: auto;
+}
+
+.form-meu-espaco {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form-meu-espaco label {
+    font-weight: 600;
+}
+
+.form-meu-espaco input:not([type=file]) {
+    width: 100%;
+    padding: 12px;
+    border-radius: 9px;
+    border: 1px solid var(--zinc-800);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    box-sizing: border-box;
+}
+
+.form-meu-espaco input[type=file] {
+    max-width: 100%;
+}
+
+.preview-foto,
+#user-profile-avatar {
+    overflow: hidden;
+}
+
+.preview-foto {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: var(--brand);
+    color: var(--on-brand);
+    font-size: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.preview-foto img,
+#user-profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.btn-salvar-perfil {
+    background: var(--orange);
+    color: var(--on-brand);
+    border: none;
+    border-radius: 9px;
+    padding: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-secundario {
+    background: var(--secondary-bg);
+    border: 1px solid var(--secondary-border);
+    color: var(--secondary-text);
+    border-radius: 9px;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.mensagem-perfil {
+    min-height: 20px;
+    margin: 0;
+}
+
+.mensagem-perfil.erro {
+    color: var(--danger);
+}
+
+.mensagem-perfil.sucesso {
+    color: var(--green);
+}
+
+.favorito-botao {
+    border: 1px solid var(--green);
+    background: var(--secondary-bg);
+    color: var(--green);
+    border-radius: 8px;
+    padding: 7px 11px;
+    cursor: pointer;
+}
+
+.favorito-botao.ativo {
+    color: var(--on-brand);
+    background: var(--brand);
+}
+
+.favoritos-secao {
+    margin: 25px 0;
+}
+
+.favoritos-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.favorito-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid var(--zinc-800);
+    border-radius: 9px;
+}
+
+.favorito-item a {
+    color: var(--green);
+}
+
+/* MEU ESPAÇO: apresentação dos dados e favoritos; sem alterar os cards antigos. */
+.favoritos-secao {
+    display: grid;
+    gap: 18px;
+}
+
+.meu-espaco-card {
+    background: var(--bg-card);
+    border: 1px solid var(--zinc-800);
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.meu-espaco-card h2 {
+    font-size: 20px;
+    margin: 0 0 18px;
+}
+
+.meu-espaco-card h3 {
+    font-size: 16px;
+    margin: 18px 0 10px;
+}
+
+.meu-espaco-card h3:first-of-type {
+    margin-top: 0;
+}
+
+.dados-conta {
+    display: grid;
+    gap: 12px;
+}
+
+.dados-conta-linha {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 12px;
+    background: var(--bg-dark);
+    border-radius: 9px;
+    overflow-wrap: anywhere;
+}
+
+.dados-conta-rotulo {
+    font-size: 13px;
+    color: var(--gray-light);
+}
+
+.dados-conta-linha strong {
+    font-size: 15px;
+    color: var(--text-primary);
+}
+
+.erro-carregamento {
+    color: var(--danger);
+}
+
+.favoritos-lista:empty::after {
+    content: 'Carregando favoritos...';
+    color: var(--gray-light);
+    font-size: 14px;
+}
+
+.favoritos-lista:not(:has(.favorito-item)) {
+    color: var(--gray-light);
+    font-size: 14px;
+}
+
+.favorito-item {
+    background: var(--bg-dark);
+}
+
+.favorito-item a {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.favorito-botao:disabled,
+.btn-salvar-perfil:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+@media (max-width: 480px) {
+    .meu-espaco-card {
+        padding: 15px;
+    }
+
+    .favorito-item {
+        flex-wrap: wrap;
+    }
+}
+
+/* Correção visual do modal Meu Espaço */
+
+#modal-editar-perfil,
+.modal-editar-perfil {
+    color: var(--text-primary);
+}
+
+#modal-editar-perfil .modal-content,
+.modal-editar-perfil .modal-content {
+    background-color: var(--bg-card) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--zinc-800);
+    border-radius: 16px;
+}
+
+#modal-editar-perfil h2,
+#modal-editar-perfil h3,
+#modal-editar-perfil label,
+#modal-editar-perfil p,
+.modal-editar-perfil h2,
+.modal-editar-perfil h3,
+.modal-editar-perfil label,
+.modal-editar-perfil p {
+    color: var(--text-primary) !important;
+}
+
+#modal-editar-perfil input,
+.modal-editar-perfil input {
+    background-color: var(--bg-input) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--zinc-800) !important;
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+#modal-editar-perfil input::placeholder,
+.modal-editar-perfil input::placeholder {
+    color: var(--gray-light) !important;
+}
+
+#modal-editar-perfil input:focus,
+.modal-editar-perfil input:focus {
+    border-color: var(--green) !important;
+    outline: none;
+}
+
+#modal-editar-perfil button,
+.modal-editar-perfil button {
+    cursor: pointer;
+}
+
+/* Modal Editar Meu Espaço */
+
+#editar-perfil-modal .modal-content {
+    background: var(--bg-card) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--zinc-800);
+    border-radius: 16px;
+    padding: 24px;
+}
+
+#editar-perfil-modal .modal-title,
+#editar-perfil-modal label,
+#editar-perfil-modal p {
+    color: var(--text-primary) !important;
+}
+
+#editar-perfil-modal input[type="text"],
+#editar-perfil-modal input[type="email"] {
+    background: var(--bg-input) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--zinc-800) !important;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+#editar-perfil-modal input[type="file"] {
+    color: var(--text-primary) !important;
+}
+
+#editar-perfil-modal .close-btn {
+    color: var(--text-primary) !important;
+}
+
+#editar-perfil-modal .btn-salvar-perfil {
+    background: var(--orange);
+    color: var(--on-brand);
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    font-weight: bold;
+}
+
+#editar-perfil-modal .btn-restaurar-foto,
+#editar-perfil-modal .btn-secundario {
+    background: var(--secondary-bg);
+    color: var(--secondary-text);
+    border: 1px solid var(--secondary-border);
+    border-radius: 8px;
+    padding: 10px;
+}
+
+/* Meu Espaço: abas Perfil, Configurações e Favoritos */
+.meu-espaco-abas {
+    display: flex;
+    gap: 8px;
+    margin: 0 0 18px;
+    padding: 6px;
+    background: var(--bg-card);
+    border: 1px solid var(--zinc-800);
+    border-radius: 14px;
+}
+
+.meu-espaco-aba {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 8px;
+    background: transparent;
+    color: var(--gray-light);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.meu-espaco-aba:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.meu-espaco-aba.ativa {
+    background: var(--brand);
+    color: var(--on-brand);
+}
+
+.meu-espaco-aba:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 2px;
+}
+
+.meu-espaco-painel[hidden] {
+    display: none !important;
+}
+
+.meu-espaco-painel {
+    color: var(--text-primary);
+}
+
+.meu-espaco-ajuda {
+    color: var(--gray-light);
+    margin: 8px 0 18px;
+}
+
+#mensagem-meu-espaco:empty {
+    display: none;
+}
+
+#mensagem-meu-espaco:not(:empty) {
+    padding: 10px 12px;
+    margin: 0 0 14px;
+    border-radius: 8px;
+    background: var(--bg-card);
+}
+
+@media (max-width: 420px) {
+    .meu-espaco-abas {
+        gap: 3px;
+        padding: 4px;
+    }
+
+    .meu-espaco-aba {
+        font-size: 12px;
+        padding: 11px 3px;
+    }
+}
+
+
+/* Quatro abas responsivas: Perfil, Configurações, Favoritos e Gamificação */
+.meu-espaco-abas {
+    flex-wrap: wrap;
+}
+
+.meu-espaco-aba {
+    flex: 1 1 145px;
+}
+
+.meu-espaco-painel[hidden] {
+    display: none !important;
+}
+
+#painel-gamificacao .stats-grid,
+#painel-gamificacao .course-grid {
+    margin-bottom: 16px;
+}
+
+/* Edição e exclusão dos posts */
+.post-campos {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+}
+
+.post-description {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.post-editor {
+    padding: 16px;
+}
+
+.post-editor textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid var(--zinc-800);
+    border-radius: 8px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font: inherit;
+    resize: vertical;
+}
+
+.post-campos:disabled {
+    opacity: 0.6;
+}
+
+/* Controles existentes de Configuracoes e o novo botao de tema. */
+#painel-configuracoes .editar-perfil-acao {
+    background: var(--secondary-bg);
+    border-color: var(--secondary-border);
+    color: var(--secondary-text);
+}
+
+#alternar-tema {
+    display: block;
+    width: 100%;
+    margin-bottom: 16px;
+    font: inherit;
+}

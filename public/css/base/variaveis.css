@@ -1,0 +1,90 @@
+/* Paleta compartilhada. O tema inicial e o fallback sem JavaScript sao escuros.
+   --white permanece branco: textos comuns usam --text-primary. */
+:root {
+    color-scheme: dark;
+    --bg-dark: #0A0A0A;
+    --bg-darker: #080808;
+    --bg-card: #181818;
+    --bg-input: #202020;
+    --bg-hover: #252525;
+    --text-primary: #F5F5F5;
+    --white: #FFFFFF;
+    --on-brand: #FFFFFF;
+    --brand: #24513C;
+    --brand-hover: #1D4231;
+    --brand-rgb: 36, 81, 60;
+    --brand-soft: #16281F;
+    --brand-soft-border: #45624F;
+    --green: #A8D5BA;
+    --green-hover: #C8E5D3;
+    --orange: #BF4C1C;
+    --orange-hover: #A34017;
+    --orange-rgb: 191, 76, 28;
+    --orange-text: #F3AB88;
+    --orange-soft: #332017;
+    --gray: #A3ACA6;
+    --gray-light: #C0C8C3;
+    --zinc-900: #181818;
+    --zinc-800: #383F3A;
+    --zinc-700: #82988A;
+    --nav-bg: #101611;
+    --nav-text: #E4EDE7;
+    --nav-muted: #B3C4BA;
+    --nav-active-bg: #24513C;
+    --nav-active-text: #FFFFFF;
+    --secondary-bg: #181818;
+    --secondary-text: #A8D5BA;
+    --secondary-border: #80B994;
+    --progress-track: #3E4941;
+    --progress-fill: #88BD9C;
+    --danger: #FF9B9B;
+    --danger-bg: #351E20;
+    --danger-border: #825256;
+    --danger-solid: #B91C1C;
+    --danger-hover: #991B1B;
+    --warning: #F4CB72;
+    --warning-bg: #30291C;
+    --warning-border: #756135;
+    --info: #A9C7F6;
+    --info-bg: #1A293A;
+}
+
+/* Somente cores: tamanhos, grades e pontos de quebra continuam nos seus CSS. */
+:root[data-tema="claro"] {
+    color-scheme: light;
+    --bg-dark: #FAF9F6;
+    --bg-darker: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --bg-input: #FFFFFF;
+    --bg-hover: #F0F4EF;
+    --text-primary: #202B24;
+    --brand-soft: #E1EDE4;
+    --brand-soft-border: #9AB9A4;
+    --green: #24513C;
+    --green-hover: #1D4231;
+    --orange-text: #9D3E17;
+    --orange-soft: #FBECE4;
+    --gray: #5B675F;
+    --gray-light: #46574B;
+    --zinc-900: #FFFFFF;
+    --zinc-800: #CFD9D1;
+    --zinc-700: #82988A;
+    --nav-bg: #24513C;
+    --nav-text: #FFFFFF;
+    --nav-muted: #D5E5DA;
+    --nav-active-bg: #FFFFFF;
+    --nav-active-text: #24513C;
+    --secondary-bg: #FFFFFF;
+    --secondary-text: #24513C;
+    --secondary-border: #24513C;
+    --progress-track: #C4D4C9;
+    --progress-fill: #24513C;
+    --danger: #A52222;
+    --danger-bg: #FCECEC;
+    --danger-border: #E3A6A6;
+    --warning: #7D4C00;
+    --warning-bg: #FFF4DA;
+    --warning-border: #C9A25C;
+    --info: #244D82;
+    --info-bg: #E9F0FA;
+}

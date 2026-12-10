@@ -1,370 +1,2908 @@
 openapi: 3.0.3
 info:
   title: AFASA SYSTEMS API
-  description: API REST do projeto integrador AFASA SYSTEMS (Node.js + Express + PostgreSQL)
-  version: 1.0.0
+  version: 1.3.0
+  description: API MVC com Sequelize e PostgreSQL. Posts sem aprovação; cursos e aulas com revisão; vínculos, livre acesso de curador e sessões verificados no backend. Veja docs/AJUSTES-REGRAS-1-A-6.md.
 servers:
-  - url: http://localhost:3000
-    description: Servidor local de desenvolvimento
+- url: http://localhost:3000
 paths:
+  /api/perfil:
+    get:
+      tags:
+      - Perfil
+      summary: Consultar — Perfil
+      description: JWT + sessão ativa
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+    put:
+      tags:
+      - Perfil
+      summary: Atualizar — Perfil
+      description: JWT + sessão ativa
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nome:
+                  type: string
+                email:
+                  type: string
+    delete:
+      tags:
+      - Perfil
+      summary: Excluir — Perfil
+      description: JWT + sessão ativa
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+  /api/perfil/foto:
+    get:
+      tags:
+      - Perfil
+      summary: Foto — Perfil
+      description: JWT + sessão ativa
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+    put:
+      tags:
+      - Perfil
+      summary: Salvar foto — Perfil
+      description: JWT + sessão ativa
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                foto:
+                  type: string
+    delete:
+      tags:
+      - Perfil
+      summary: Excluir foto — Perfil
+      description: JWT + sessão ativa
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+  /api/favoritos:
+    get:
+      tags:
+      - Favoritos
+      summary: Listar — Favoritos
+      description: JWT + sessão ativa
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+  /api/favoritos/{tipo}/{id}:
+    post:
+      tags:
+      - Favoritos
+      summary: Adicionar — Favoritos
+      description: JWT + sessão ativa
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '201':
+          description: Registro criado, quando aplicável
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      parameters:
+      - name: tipo
+        in: path
+        required: true
+        schema:
+          type: string
+          enum:
+          - cursos
+          - aulas
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+    delete:
+      tags:
+      - Favoritos
+      summary: Remover — Favoritos
+      description: JWT + sessão ativa
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      parameters:
+      - name: tipo
+        in: path
+        required: true
+        schema:
+          type: string
+          enum:
+          - cursos
+          - aulas
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
   /api/teste:
     get:
-      summary: Verifica se a API está conectada
+      tags:
+      - Sistema
+      summary: Teste — Sistema
+      description: Público
+      security: []
       responses:
         '200':
-          description: API funcionando corretamente
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/StatusConexao'
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
         '500':
-          description: Erro ao consultar o banco de dados
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErroPadrao'
-
+          description: Erro interno
   /api/posts:
     get:
-      summary: Lista todos os posts
+      tags:
+      - Posts
+      summary: Listar — Posts
+      description: Público
+      security: []
       responses:
         '200':
-          description: Lista de posts retornada com sucesso
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Post'
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
         '500':
-          description: Erro ao buscar os posts
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErroPadrao'
+          description: Erro interno
     post:
-      summary: Cria um novo post
+      tags:
+      - Posts
+      summary: Criar — Posts
+      description: JWT + sessão ativa
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '201':
+          description: Registro criado, quando aplicável
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PostInput'
-      responses:
-        '201':
-          description: Post criado com sucesso
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/PostSucesso'
-        '400':
-          description: Conteúdo ou perfil não informado
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErroPadrao'
-        '500':
-          description: Erro interno ao criar o post
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErroPadrao'
+              type: object
+              properties:
+                conteudo:
+                  type: string
+                categoria:
+                  type: string
+                  maxLength: 100
+          multipart/form-data:
+            schema:
+              type: object
+              required: [conteudo]
+              properties:
+                conteudo: {type: string}
+                categoria: {type: string, maxLength: 100}
+                fotos:
+                  type: array
+                  maxItems: 4
+                  items: {type: string, format: binary}
+                removerFotos:
+                  type: string
+                  description: Na edição, array JSON dos IDs de fotos removidas; as demais permanecem. Máximo 4 fotos ao final, 2 MB cada, JPG PNG WebP.
 
+  /api/posts/{id}:
+    get:
+      tags:
+      - Posts
+      summary: Consultar — Posts
+      description: Público
+      security: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+    put:
+      tags:
+      - Posts
+      summary: Atualizar — Posts
+      description: JWT + sessão ativa + titular do recurso, quando aplicável
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                conteudo:
+                  type: string
+                categoria:
+                  type: string
+                  maxLength: 100
+          multipart/form-data:
+            schema:
+              type: object
+              required: [conteudo]
+              properties:
+                conteudo: {type: string}
+                categoria: {type: string, maxLength: 100}
+                fotos:
+                  type: array
+                  maxItems: 4
+                  items: {type: string, format: binary}
+                removerFotos:
+                  type: string
+                  description: Na edição, array JSON dos IDs de fotos removidas; as demais permanecem. Máximo 4 fotos ao final, 2 MB cada, JPG PNG WebP.
+
+    delete:
+      tags:
+      - Posts
+      summary: Excluir — Posts
+      description: JWT + sessão ativa + titular do recurso, quando aplicável
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
   /api/cursos:
     get:
-      summary: Lista todos os cursos
+      tags:
+      - Cursos
+      summary: Listar — Cursos
+      description: Público
+      security: []
       responses:
         '200':
-          description: Lista de cursos retornada com sucesso
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Curso'
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
         '500':
-          description: Erro ao buscar os cursos
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErroPadrao'
-
-  /api/cursos/{id}/aulas:
+          description: Erro interno
+    post:
+      tags:
+      - Cursos
+      summary: Criar — Cursos
+      description: JWT + sessão ativa + profissional; titular do curso nas edições/exclusões
+        e subrecursos
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '201':
+          description: Registro criado, quando aplicável
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nome:
+                  type: string
+                descricao:
+                  type: string
+                tempo:
+                  type: string
+                id_categoria:
+                  type: integer
+  /api/categorias:
     get:
-      summary: Lista as aulas de um curso específico
-      parameters:
-        - name: id
-          in: path
-          required: true
-          description: ID do curso
-          schema:
-            type: integer
+      tags:
+      - Categorias
+      summary: Listar — Categorias
+      description: Público
+      security: []
       responses:
         '200':
-          description: Lista de aulas do curso retornada com sucesso
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Aula'
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
         '500':
-          description: Erro ao buscar as aulas
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErroPadrao'
-
-  /api/plantas:
-    get:
-      summary: Lista todas as plantas
+          description: Erro interno
+    post:
+      tags:
+      - Categorias
+      summary: Criar — Categorias
+      description: JWT + sessão ativa + papel configurado (bloqueado por padrão)
+      security:
+      - bearerAuth: []
       responses:
         '200':
-          description: Lista de plantas retornada com sucesso
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Planta'
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
         '500':
-          description: Erro ao buscar as plantas
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErroPadrao'
-
+          description: Erro interno
+        '201':
+          description: Registro criado, quando aplicável
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nome:
+                  type: string
   /api/cadastro:
     post:
-      summary: Cadastra um novo usuário (cria registros em usuario, perfil e consumidor)
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/CadastroInput'
-      responses:
-        '201':
-          description: Cadastro realizado com sucesso
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/CadastroSucesso'
-        '400':
-          description: Algum campo obrigatório (nome, email, senha ou cpf) não foi informado
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErroPadrao'
-        '409':
-          description: CPF ou e-mail já cadastrado (violação de restrição UNIQUE no banco)
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErroPadrao'
-        '500':
-          description: Erro interno ao criar a conta
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErroPadrao'
-
-  /api/login:
-    post:
-      summary: Autentica um usuário e identifica seu papel (consumer, professional ou curator)
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/LoginInput'
+      tags:
+      - Auth
+      summary: Cadastro — Auth
+      description: Público
+      security: []
       responses:
         '200':
-          description: Login realizado com sucesso
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/LoginSucesso'
+          description: Operação bem-sucedida
         '400':
-          description: E-mail ou senha não informados
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErroPadrao'
-        '401':
-          description: E-mail não encontrado ou senha incorreta
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErroPadrao'
+          description: Dados inválidos, quando aplicável
         '500':
-          description: Erro interno ao processar o login
+          description: Erro interno
+        '201':
+          description: Registro criado, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nome:
+                  type: string
+                email:
+                  type: string
+                cpf:
+                  type: string
+                senha:
+                  type: string
+  /api/login:
+    post:
+      tags:
+      - Auth
+      summary: Login — Auth
+      description: Público
+      security: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '201':
+          description: Registro criado, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+        '401':
+          description: Credenciais inválidas
+        '403':
+          description: Selecione o tipo de conta correto
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                senha:
+                  type: string
+                tipoConta:
+                  type: string
+                  enum: [consumer, professional, curator]
+                  description: Opcional para clientes anteriores. Seleciona uma área permitida; não concede vínculo.
+  /api/logout:
+    post:
+      tags:
+      - Auth
+      summary: Logout — Auth
+      description: JWT + sessão ativa
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '201':
+          description: Registro criado, quando aplicável
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+  /api/plantas:
+    get:
+      tags:
+      - Plantas
+      summary: Listar — Plantas
+      description: Público
+      security: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+    post:
+      tags:
+      - Plantas
+      summary: Criar — Plantas
+      description: JWT + sessão ativa + papel configurado (bloqueado por padrão)
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '201':
+          description: Registro criado, quando aplicável
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nome:
+                  type: string
+                descricao:
+                  type: string
+                categoria:
+                  type: string
+  /api/cursos/{id}/aulas:
+    get:
+      tags:
+      - Aulas
+      summary: Listar por curso — Aulas
+      description: JWT, sessão ativa e curso publicado; prévia privada disponível somente nas rotas /api/revisao
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Autenticação obrigatória
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+    post:
+      tags:
+      - Aulas
+      summary: Criar — Aulas
+      description: JWT + sessão ativa + profissional; titular do curso nas edições/exclusões
+        e subrecursos
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '201':
+          description: Registro criado, quando aplicável
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nome:
+                  type: string
+                minutos:
+                  type: integer
+                duracao:
+                  type: string
+                descricao:
+                  type: string
+  /api/meus-cursos:
+    get:
+      tags:
+      - Cursos
+      summary: Meus cursos — Cursos
+      description: JWT + sessão ativa + profissional; titular do curso nas edições/exclusões
+        e subrecursos
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+  /api/materiais/{id}/arquivo:
+    get:
+      tags:
+      - Materiais
+      summary: Arquivo — Materiais
+      description: JWT, sessão ativa e curso publicado; prévia privada disponível somente nas rotas /api/revisao
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
           content:
-            application/json:
+            application/octet-stream:
               schema:
-                $ref: '#/components/schemas/ErroPadrao'
-
+                type: string
+                format: binary
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Autenticação obrigatória
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+  /api/cursos/{id}/materiais:
+    get:
+      tags:
+      - Materiais
+      summary: Listar por curso — Materiais
+      description: JWT, sessão ativa e curso publicado; prévia privada disponível somente nas rotas /api/revisao
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Autenticação obrigatória
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+    post:
+      tags:
+      - Materiais
+      summary: Criar — Materiais
+      description: JWT + sessão ativa + profissional; titular do curso nas edições/exclusões
+        e subrecursos
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '201':
+          description: Registro criado, quando aplicável
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                titulo: &id001
+                  type: string
+                tipo: &id002
+                  type: string
+                url: &id003
+                  type: string
+                id_aula: &id004
+                  type: integer
+                descricao: &id005
+                  type: string
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                titulo: *id001
+                tipo: *id002
+                url: *id003
+                id_aula: *id004
+                descricao: *id005
+                arquivo:
+                  type: string
+                  format: binary
+  /api/materiais/{id}:
+    put:
+      tags:
+      - Materiais
+      summary: Atualizar — Materiais
+      description: JWT + sessão ativa + profissional; titular do curso nas edições/exclusões
+        e subrecursos
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                titulo: &id006
+                  type: string
+                tipo: &id007
+                  type: string
+                url: &id008
+                  type: string
+                id_aula: &id009
+                  type: integer
+                descricao: &id010
+                  type: string
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                titulo: *id006
+                tipo: *id007
+                url: *id008
+                id_aula: *id009
+                descricao: *id010
+                arquivo:
+                  type: string
+                  format: binary
+    delete:
+      tags:
+      - Materiais
+      summary: Excluir — Materiais
+      description: JWT + sessão ativa + profissional; titular do curso nas edições/exclusões
+        e subrecursos
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+    get:
+      tags:
+      - Materiais
+      summary: Consultar — Materiais
+      description: Público
+      security: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+  /api/cursos/{id}:
+    get:
+      tags:
+      - Cursos
+      summary: Consultar — Cursos
+      description: Público
+      security: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+    put:
+      tags:
+      - Cursos
+      summary: Atualizar — Cursos
+      description: JWT + sessão ativa + profissional; titular do curso nas edições/exclusões
+        e subrecursos
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nome:
+                  type: string
+                descricao:
+                  type: string
+                tempo:
+                  type: string
+                id_categoria:
+                  type: integer
+    delete:
+      tags:
+      - Cursos
+      summary: Excluir — Cursos
+      description: JWT + sessão ativa + profissional; titular do curso nas edições/exclusões
+        e subrecursos
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+  /api/aulas/{id}:
+    get:
+      tags:
+      - Aulas
+      summary: Consultar — Aulas
+      description: JWT, sessão ativa e curso publicado; prévia privada disponível somente nas rotas /api/revisao
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Autenticação obrigatória
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+    put:
+      tags:
+      - Aulas
+      summary: Atualizar — Aulas
+      description: JWT + sessão ativa + profissional; titular do curso nas edições/exclusões
+        e subrecursos
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nome:
+                  type: string
+                minutos:
+                  type: integer
+                duracao:
+                  type: string
+                descricao:
+                  type: string
+    delete:
+      tags:
+      - Aulas
+      summary: Excluir — Aulas
+      description: JWT + sessão ativa + profissional; titular do curso nas edições/exclusões
+        e subrecursos
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+  /api/categorias/{id}:
+    get:
+      tags:
+      - Categorias
+      summary: Consultar — Categorias
+      description: Público
+      security: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+    put:
+      tags:
+      - Categorias
+      summary: Atualizar — Categorias
+      description: JWT + sessão ativa + papel configurado (bloqueado por padrão)
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nome:
+                  type: string
+    delete:
+      tags:
+      - Categorias
+      summary: Excluir — Categorias
+      description: JWT + sessão ativa + papel configurado (bloqueado por padrão)
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+  /api/plantas/{id}:
+    get:
+      tags:
+      - Plantas
+      summary: Consultar — Plantas
+      description: Público
+      security: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+    put:
+      tags:
+      - Plantas
+      summary: Atualizar — Plantas
+      description: JWT + sessão ativa + papel configurado (bloqueado por padrão)
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nome:
+                  type: string
+                descricao:
+                  type: string
+                categoria:
+                  type: string
+    delete:
+      tags:
+      - Plantas
+      summary: Excluir — Plantas
+      description: JWT + sessão ativa + papel configurado (bloqueado por padrão)
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+  /api/auth/senha:
+    put:
+      tags:
+      - Auth
+      summary: Alterar senha — Auth
+      description: JWT + sessão ativa
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                senhaAtual:
+                  type: string
+                novaSenha:
+                  type: string
+  /api/auth/forgot-password:
+    post:
+      tags:
+      - Auth
+      summary: Solicitar recuperação (depende de envio seguro)
+      description: Público
+      security: []
+      responses:
+        '202':
+          description: Solicitação aceita sem revelar existência de conta
+        '400':
+          description: E-mail inválido
+        '503':
+          description: Serviço de envio não configurado
+        '500':
+          description: Erro interno
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+  /api/auth/reset-password:
+    post:
+      tags:
+      - Auth
+      summary: Redefinir senha — Auth
+      description: Público
+      security: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '201':
+          description: Registro criado, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                token:
+                  type: string
+                novaSenha:
+                  type: string
+  /api/perfil/papeis:
+    get:
+      tags:
+      - Auth
+      summary: Papeis — Auth
+      description: JWT + sessão ativa
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+  /api/inscricoes:
+    get:
+      tags:
+      - Inscricoes
+      summary: Listar — Inscricoes
+      description: JWT + sessão ativa + vínculo próprio de consumidor/inscrição, conforme
+        a operação
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+  /api/cursos/{id}/inscricao:
+    post:
+      tags:
+      - Inscricoes
+      summary: Inscrever — Inscricoes
+      description: JWT + sessão ativa + vínculo próprio de consumidor/inscrição, conforme
+        a operação
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '201':
+          description: Registro criado, quando aplicável
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+    delete:
+      tags:
+      - Inscricoes
+      summary: Cancelar — Inscricoes
+      description: JWT + sessão ativa + vínculo próprio de consumidor/inscrição, conforme
+        a operação
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+  /api/cursos/{id}/aulas/{idAula}/conclusao:
+    put:
+      tags:
+      - Inscricoes
+      summary: Concluir — Inscricoes
+      description: JWT + sessão ativa + vínculo próprio de consumidor/inscrição, conforme
+        a operação
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      - name: idAula
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+  /api/cursos/{id}/progresso:
+    get:
+      tags:
+      - Inscricoes
+      summary: Progresso — Inscricoes
+      description: JWT + sessão ativa + vínculo próprio de consumidor/inscrição, conforme
+        a operação
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+  /api/plantios:
+    get:
+      tags:
+      - Plantios
+      summary: Listar — Plantios
+      description: JWT + sessão ativa + titular do recurso, quando aplicável
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+    post:
+      tags:
+      - Plantios
+      summary: Criar — Plantios
+      description: JWT + sessão ativa + titular do recurso, quando aplicável
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '201':
+          description: Registro criado, quando aplicável
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: string
+                id_planta:
+                  type: integer
+  /api/plantios/{id}:
+    get:
+      tags:
+      - Plantios
+      summary: Consultar — Plantios
+      description: JWT + sessão ativa + titular do recurso, quando aplicável
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+    put:
+      tags:
+      - Plantios
+      summary: Atualizar — Plantios
+      description: JWT + sessão ativa + titular do recurso, quando aplicável
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: string
+                id_planta:
+                  type: integer
+    delete:
+      tags:
+      - Plantios
+      summary: Excluir — Plantios
+      description: JWT + sessão ativa + titular do recurso, quando aplicável
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+  /api/posts/{id}/curtidas:
+    get:
+      tags:
+      - Interacoes
+      summary: Curtidas — Interacoes
+      description: Público
+      security: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+    post:
+      tags:
+      - Interacoes
+      summary: Curtir — Interacoes
+      description: JWT + sessão ativa
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '201':
+          description: Registro criado, quando aplicável
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+    delete:
+      tags:
+      - Interacoes
+      summary: Descurtir — Interacoes
+      description: JWT + sessão ativa
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+  /api/posts/{id}/minha-curtida:
+    get:
+      tags:
+      - Interacoes
+      summary: Minha curtida — Interacoes
+      description: JWT + sessão ativa
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+  /api/posts/{id}/comentarios:
+    get:
+      tags:
+      - Interacoes
+      summary: Comentarios — Interacoes
+      description: Público
+      security: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+    post:
+      tags:
+      - Interacoes
+      summary: Comentar — Interacoes
+      description: JWT + sessão ativa
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '201':
+          description: Registro criado, quando aplicável
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                conteudo:
+                  type: string
+  /api/notificacoes:
+    get:
+      tags:
+      - Notificacoes
+      summary: Listar — Notificacoes
+      description: JWT + sessão ativa + titular do recurso, quando aplicável
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+  /api/notificacoes/lidas:
+    put:
+      tags:
+      - Notificacoes
+      summary: Marcar todas — Notificacoes
+      description: JWT + sessão ativa + titular do recurso, quando aplicável
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+  /api/notificacoes/{id}/lida:
+    put:
+      tags:
+      - Notificacoes
+      summary: Marcar — Notificacoes
+      description: JWT + sessão ativa + titular do recurso, quando aplicável
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+  /api/perfil/impacto:
+    get:
+      tags:
+      - Indicadores
+      summary: Impacto — Indicadores
+      description: JWT + sessão ativa
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+  /api/cursos/{id}/visualizacoes:
+    post:
+      tags:
+      - Indicadores
+      summary: Registrar visualizacao — Indicadores
+      description: JWT + sessão ativa
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '201':
+          description: Registro criado, quando aplicável
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+  /api/profissional/visualizacoes:
+    get:
+      tags:
+      - Indicadores
+      summary: Visualizacoes — Indicadores
+      description: JWT + sessão ativa + profissional; titular do curso nas edições/exclusões
+        e subrecursos
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+  /api/posts/{id}/plantas:
+    get:
+      tags:
+      - Vinculos
+      summary: Listar — Vinculos
+      description: Público
+      security: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+  /api/posts/{id}/plantas/{idPlanta}:
+    put:
+      tags:
+      - Vinculos
+      summary: Adicionar — Vinculos
+      description: JWT + sessão ativa + titular do recurso, quando aplicável
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      - name: idPlanta
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+    delete:
+      tags:
+      - Vinculos
+      summary: Remover — Vinculos
+      description: JWT + sessão ativa + titular do recurso, quando aplicável
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      - name: idPlanta
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+  /api/cursos/{id}/plantas:
+    get:
+      tags:
+      - Vinculos
+      summary: Listar — Vinculos
+      description: Público
+      security: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+  /api/cursos/{id}/plantas/{idPlanta}:
+    put:
+      tags:
+      - Vinculos
+      summary: Adicionar — Vinculos
+      description: JWT + sessão ativa + titular do recurso, quando aplicável
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      - name: idPlanta
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+    delete:
+      tags:
+      - Vinculos
+      summary: Remover — Vinculos
+      description: JWT + sessão ativa + titular do recurso, quando aplicável
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      - name: idPlanta
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+  /api/curadoria/pendentes:
+    get:
+      tags:
+      - Curadoria
+      summary: Pendentes — Curadoria
+      description: JWT + sessão ativa + curador
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+  /api/curadoria/historico:
+    get:
+      tags:
+      - Curadoria
+      summary: Historico — Curadoria
+      description: JWT + sessão ativa + curador
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+  /api/curadoria/posts/{id}/aprovar:
+    post:
+      deprecated: true
+      tags:
+      - Curadoria
+      summary: Aprovar conteúdo
+      description: JWT + sessão ativa + curador
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '201':
+          description: Registro criado, quando aplicável
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Posts da comunidade não exigem aprovação; operação desativada
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                motivo:
+                  type: string
+  /api/curadoria/posts/{id}/rejeitar:
+    post:
+      deprecated: true
+      tags:
+      - Curadoria
+      summary: Rejeitar conteúdo com motivo
+      description: JWT + sessão ativa + curador
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '201':
+          description: Registro criado, quando aplicável
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Posts da comunidade não exigem aprovação; operação desativada
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                motivo:
+                  type: string
+  /api/curadoria/cursos/{id}/aprovar:
+    post:
+      tags:
+      - Curadoria
+      summary: Aprovar conteúdo
+      description: JWT + sessão ativa + curador
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '201':
+          description: Registro criado, quando aplicável
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                motivo:
+                  type: string
+  /api/curadoria/cursos/{id}/rejeitar:
+    post:
+      tags:
+      - Curadoria
+      summary: Rejeitar conteúdo com motivo
+      description: JWT + sessão ativa + curador
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '201':
+          description: Registro criado, quando aplicável
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+        '409':
+          description: Conflito de integridade, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                motivo:
+                  type: string
+  /api/curadoria/cursos/{id}/curadores:
+    get:
+      tags:
+      - Curadoria
+      summary: Curadores curso — Curadoria
+      description: JWT + sessão ativa + curador
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação bem-sucedida
+        '400':
+          description: Dados inválidos, quando aplicável
+        '500':
+          description: Erro interno
+        '404':
+          description: Recurso inexistente ou não acessível, quando aplicável
+        '401':
+          description: Token ausente, inválido ou sessão encerrada
+        '403':
+          description: Operação não autorizada, quando aplicável
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+  /api/perfil/tema:
+    get:
+      summary: Ler tema do perfil
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação concluída ou vínculo já existente
+        '201':
+          description: Vínculo criado, quando aplicável
+        '400':
+          description: Dados inválidos
+        '401':
+          description: Sessão ausente ou encerrada
+        '403':
+          description: Vínculo necessário não concedido
+        '404':
+          description: Conta ou perfil inexistente
+    put:
+      summary: Salvar tema claro ou escuro
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [tema]
+              properties:
+                tema:
+                  type: string
+                  enum: [claro, escuro]
+      responses:
+        '200':
+          description: Operação concluída ou vínculo já existente
+        '201':
+          description: Vínculo criado, quando aplicável
+        '400':
+          description: Dados inválidos
+        '401':
+          description: Sessão ausente ou encerrada
+        '403':
+          description: Vínculo necessário não concedido
+        '404':
+          description: Conta ou perfil inexistente
+  /api/perfil/profissional:
+    post:
+      summary: Habilitar profissional mantendo consumidor
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Operação concluída ou vínculo já existente
+        '201':
+          description: Vínculo criado, quando aplicável
+        '400':
+          description: Dados inválidos
+        '401':
+          description: Sessão ausente ou encerrada
+        '403':
+          description: Vínculo necessário não concedido
+        '404':
+          description: Conta ou perfil inexistente
+  /api/auth/area:
+    post:
+      summary: Alternar área e renovar sessão
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [tipoConta]
+              properties:
+                tipoConta:
+                  type: string
+                  enum: [consumer, professional, curator]
+      responses:
+        '200':
+          description: Operação concluída ou vínculo já existente
+        '201':
+          description: Vínculo criado, quando aplicável
+        '400':
+          description: Dados inválidos
+        '401':
+          description: Sessão ausente ou encerrada
+        '403':
+          description: Vínculo necessário não concedido
+        '404':
+          description: Conta ou perfil inexistente
+  /api/curadoria/curadores:
+    post:
+      summary: Delegar papel de curador a conta existente
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email:
+                  type: string
+      responses:
+        '200':
+          description: Operação concluída ou vínculo já existente
+        '201':
+          description: Vínculo criado, quando aplicável
+        '400':
+          description: Dados inválidos
+        '401':
+          description: Sessão ausente ou encerrada
+        '403':
+          description: Vínculo necessário não concedido
+        '404':
+          description: Conta ou perfil inexistente
+  /api/revisao/cursos/{id}:
+    get:
+      summary: Dados do curso na prévia privada
+      description: Exige autoria do curso ou vínculo real de curador. A área selecionada no login não concede o vínculo.
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      responses:
+        '200':
+          description: Conteúdo privado autorizado
+        '400':
+          description: ID inválido
+        '401':
+          description: Autenticação obrigatória
+        '404':
+          description: Recurso não encontrado ou sem permissão
+  /api/revisao/cursos/{id}/aulas:
+    get:
+      summary: Aulas do curso na prévia privada
+      description: Exige autoria do curso ou vínculo real de curador. A área selecionada no login não concede o vínculo.
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      responses:
+        '200':
+          description: Conteúdo privado autorizado
+        '400':
+          description: ID inválido
+        '401':
+          description: Autenticação obrigatória
+        '404':
+          description: Recurso não encontrado ou sem permissão
+  /api/revisao/aulas/{id}:
+    get:
+      summary: Dados de uma aula na prévia privada
+      description: Exige autoria do curso ou vínculo real de curador. A área selecionada no login não concede o vínculo.
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      responses:
+        '200':
+          description: Conteúdo privado autorizado
+        '400':
+          description: ID inválido
+        '401':
+          description: Autenticação obrigatória
+        '404':
+          description: Recurso não encontrado ou sem permissão
+  /api/revisao/cursos/{id}/materiais:
+    get:
+      summary: Materiais do curso na prévia privada
+      description: Exige autoria do curso ou vínculo real de curador. A área selecionada no login não concede o vínculo.
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      responses:
+        '200':
+          description: Conteúdo privado autorizado
+        '400':
+          description: ID inválido
+        '401':
+          description: Autenticação obrigatória
+        '404':
+          description: Recurso não encontrado ou sem permissão
+  /api/revisao/materiais/{id}:
+    get:
+      summary: Dados do material na prévia privada
+      description: Exige autoria do curso ou vínculo real de curador. A área selecionada no login não concede o vínculo.
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      responses:
+        '200':
+          description: Conteúdo privado autorizado
+        '400':
+          description: ID inválido
+        '401':
+          description: Autenticação obrigatória
+        '404':
+          description: Recurso não encontrado ou sem permissão
+  /api/revisao/materiais/{id}/arquivo:
+    get:
+      summary: Arquivo do material na prévia privada
+      description: Exige autoria do curso ou vínculo real de curador. A área selecionada no login não concede o vínculo.
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+      responses:
+        '200':
+          description: Conteúdo privado autorizado
+        '400':
+          description: ID inválido
+        '401':
+          description: Autenticação obrigatória
+        '404':
+          description: Recurso não encontrado ou sem permissão
+  /api/busca:
+    get:
+      summary: Busca pública em cursos publicados e posts reais
+      description: Texto em nome/descrição/categoria dos cursos e conteúdo/categoria dos posts. Categoria selecionada restringe aos posts. Nunca pesquisa conteúdo pendente.
+      parameters:
+      - {name: q, in: query, schema: {type: string, maxLength: 200}}
+      - {name: categoria, in: query, schema: {type: string, maxLength: 100}}
+      responses:
+        '200': {description: Objeto com arrays cursos e posts}
+        '400': {description: Busca inválida}
+  /api/posts-categorias:
+    get:
+      summary: Categorias distintas atribuídas pelos autores aos posts
+      responses:
+        '200': {description: Array de nomes de categorias de postagem}
+  /api/busca/sugestoes:
+    get:
+      summary: Sugestões reais de categorias de posts e títulos de cursos públicos
+      responses:
+        '200': {description: Array de termos; não mede popularidade}
+  /api/posts/{id}/fotos/{idFoto}:
+    get:
+      summary: Foto cuja leitura acompanha a visibilidade do post
+      parameters:
+      - {name: id, in: path, required: true, schema: {type: integer, minimum: 1}}
+      - {name: idFoto, in: path, required: true, schema: {type: integer, minimum: 1}}
+      responses:
+        '200': {description: Imagem JPG PNG ou WebP persistida no PostgreSQL}
+        '400': {description: ID inválido}
+        '404': {description: Post ou foto indisponível}
+  /api/perfil/privacidade:
+    get:
+      summary: Preferência de notificações do perfil da sessão
+      security: [{bearerAuth: []}]
+      responses:
+        '200': {description: Objeto notificacoes_ativas booleano}
+        '401': {description: Sessão inválida}
+    put:
+      summary: Salva somente a preferência da própria conta
+      security: [{bearerAuth: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [notificacoes_ativas]
+              properties:
+                notificacoes_ativas: {type: boolean}
+      responses:
+        '200': {description: Preferência salva}
+        '400': {description: Preferência inválida}
+        '401': {description: Sessão inválida}
+  /api/notificacoes/{id}/destino:
+    get:
+      summary: Resolve destino real de notificação da própria conta
+      security: [{bearerAuth: []}]
+      parameters:
+      - {name: id, in: path, required: true, schema: {type: integer, minimum: 1}}
+      responses:
+        '200': {description: Objeto url com caminho local validado}
+        '400': {description: ID inválido}
+        '401': {description: Sessão inválida}
+        '404': {description: Notificação inexistente ou de outra conta}
+        '410': {description: Conteúdo excluído ou indisponível}
+  /api/aulas/{id}/visualizacoes:
+    post:
+      summary: Registra uma abertura autenticada de aula pública
+      description: A mesma conta pode abrir várias vezes. Repetir o mesmo id_evento não cria outra abertura. O marco é emitido uma única vez quando o total ultrapassa 10.
+      security: [{bearerAuth: []}]
+      parameters:
+      - {name: id, in: path, required: true, schema: {type: integer, minimum: 1}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id_evento]
+              properties:
+                id_evento: {type: string, format: uuid}
+      responses:
+        '200': {description: Abertura registrada ou identificador já consumido pela mesma conta e aula}
+        '400': {description: Identificador inválido}
+        '401': {description: Sessão inválida}
+        '404': {description: Aula indisponível ou evento incompatível}
 components:
-  schemas:
-    ErroPadrao:
-      type: object
-      properties:
-        status:
-          type: string
-          example: erro
-        mensagem:
-          type: string
-
-    StatusConexao:
-      type: object
-      properties:
-        status:
-          type: string
-          example: conectado
-        hora:
-          type: string
-          format: date-time
-
-    Duracao:
-      type: object
-      description: >
-        Representa uma coluna INTERVAL do PostgreSQL. O driver 'pg' serializa
-        esse tipo como um objeto contendo apenas os campos com valor
-        diferente de zero (ex.: "1 hora e 30 minutos" vira { "hours": 1, "minutes": 30 }).
-      properties:
-        years:
-          type: integer
-        months:
-          type: integer
-        days:
-          type: integer
-        hours:
-          type: integer
-        minutes:
-          type: integer
-        seconds:
-          type: integer
-        milliseconds:
-          type: integer
-
-    Post:
-      type: object
-      properties:
-        id_post:
-          type: integer
-        conteudo:
-          type: string
-        data:
-          type: string
-          format: date
-        informacao:
-          type: string
-        id_usuario:
-          type: integer
-        autor:
-          type: string
-        email:
-          type: string
-
-    PostInput:
-      type: object
-      properties:
-        conteudo:
-          type: string
-        id_perfil:
-          type: integer
-
-    PostSucesso:
-      type: object
-      properties:
-        status:
-          type: string
-          example: sucesso
-        id_post:
-          type: integer
-
-    Curso:
-      type: object
-      properties:
-        id_curso:
-          type: integer
-        nome:
-          type: string
-        descricao:
-          type: string
-        tempo:
-          $ref: '#/components/schemas/Duracao'
-        categoria:
-          type: string
-
-    Aula:
-      type: object
-      properties:
-        id_aula:
-          type: integer
-        nome:
-          type: string
-        duracao:
-          $ref: '#/components/schemas/Duracao'
-
-    Planta:
-      type: object
-      properties:
-        id_planta:
-          type: integer
-        nome:
-          type: string
-        descricao:
-          type: string
-        categoria:
-          type: string
-
-    CadastroInput:
-      type: object
-      properties:
-        nome:
-          type: string
-        email:
-          type: string
-        senha:
-          type: string
-        cpf:
-          type: string
-
-    CadastroSucesso:
-      type: object
-      properties:
-        status:
-          type: string
-          example: sucesso
-        mensagem:
-          type: string
-
-    LoginInput:
-      type: object
-      properties:
-        email:
-          type: string
-        senha:
-          type: string
-
-    LoginSucesso:
-      type: object
-      properties:
-        status:
-          type: string
-          example: sucesso
-        usuario:
-          type: object
-          properties:
-            id:
-              type: integer
-            nome:
-              type: string
-            email:
-              type: string
-            idPerfil:
-              type: integer
-        role:
-          type: string
-          enum: [consumer, professional, curator]
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

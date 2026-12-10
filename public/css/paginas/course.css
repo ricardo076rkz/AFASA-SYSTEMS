@@ -1,0 +1,38 @@
+[hidden] {
+    display: none !important;
+}
+
+.catalogo-cursos {
+    padding: 24px 20px 100px;
+}
+
+.catalogo-cursos h1 {
+    margin-bottom: 16px;
+}
+
+.curso-aviso {
+    padding: 16px;
+    margin: 16px 0;
+    line-height: 1.6;
+    border: 1px solid var(--zinc-800);
+    border-radius: 12px;
+}
+
+.curso-apresentacao {
+    background: var(--bg-card);
+    aspect-ratio: 16/9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.curso-apresentacao button {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--orange);
+    border: none;
+    color: var(--on-brand);
+    font-size: 32px;
+    cursor: pointer;
+}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acesso à conta — AFASA SYSTEMS</title>
+    <script src="/js/tema.js"></script>
+    <link rel="stylesheet" href="/css/principal.css">
+</head>
+
+<body>
+    <main class="container" style="padding:40px 20px">
+        <a href="/consumidor/home.html">Conhecer a plataforma</a>
+        <dialog id="acesso-modal" open aria-labelledby="acesso-titulo"
+            style="margin:15vh auto;padding:28px;border-radius:16px;background:var(--bg-card);color:var(--text-primary);max-width:420px;border:1px solid var(--zinc-800)">
+            <h1 id="acesso-titulo">
+                <%= autenticado ? 'Área indisponível para esta conta' : 'Entre para continuar' %>
+            </h1>
+            <p style="margin:20px 0">
+                <%= autenticado ? 'Selecione o tipo de conta correto ou volte à página inicial.'
+                    : 'Acesse sua conta para usar os recursos pessoais da plataforma.' %>
+            </p>
+            <a href="/login.html" class="btn btn-primary">Entrar</a>
+            <a href="/signup.html" class="btn">Criar conta</a>
+        </dialog>
+    </main>
+</body>
+
+</html>

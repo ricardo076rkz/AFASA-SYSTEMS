@@ -1,0 +1,19 @@
+.profile-selector-container label {
+    display: block;
+    margin-bottom: 8px
+}
+
+.profile-selector-container select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--zinc-800);
+    border-radius: 8px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font: inherit
+}
+
+.profile-selector-container select:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px
+}

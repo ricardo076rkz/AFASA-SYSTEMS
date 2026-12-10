@@ -1,0 +1,1976 @@
+--- a/public/css/base/reset.css
++++ b/public/css/base/reset.css
+@@ -11,7 +11,7 @@
+ body {
+     font-family: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+     background-color: var(--bg-dark);
+-    color: var(--white);
++    color: var(--text-primary);
+     line-height: 1.6;
+     overflow-x: hidden;
+     min-height: 100vh;
+@@ -24,8 +24,8 @@
+     padding: 14px 16px;
+     border-radius: 8px;
+     border: 1px solid var(--zinc-800);
+-    background-color: var(--zinc-900);
+-    color: var(--white);
++    background-color: var(--bg-input);
++    color: var(--text-primary);
+     font-size: 16px;
+     font-family: inherit;
+ }
+@@ -45,7 +45,7 @@
+ label {
+     display: block;
+     margin-bottom: 8px;
+-    color: var(--white);
++    color: var(--text-primary);
+     font-size: 14px;
+     font-weight: 500;
+ }
+
+--- a/public/css/base/variaveis.css
++++ b/public/css/base/variaveis.css
+@@ -1,19 +1,91 @@
+-/* [BASE] Variáveis globais de tema: paleta de cores e tokens usados em TODO o projeto.
+-   Mudar uma cor aqui reflete em todas as telas dos 3 perfis. */
+-
++/* Paleta compartilhada. O tema inicial e o fallback sem JavaScript sao escuros.
++   --white permanece branco: textos comuns usam --text-primary. */
+ :root {
+-    --bg-dark: #121212;
+-    --bg-darker: #0A0A0A;
+-    --bg-card: #1E1E1E;
+-    --green: #2ECC71;
+-    --green-hover: #27ae60;
+-    --orange: #FF8C00;
+-    --orange-hover: #e67e00;
+-    --gray: #71717A;
+-    --gray-light: #A1A1AA;
++    color-scheme: dark;
++    --bg-dark: #0A0A0A;
++    --bg-darker: #080808;
++    --bg-card: #181818;
++    --bg-input: #202020;
++    --bg-hover: #252525;
++    --text-primary: #F5F5F5;
+     --white: #FFFFFF;
+-    --zinc-900: #18181b;
+-    --zinc-800: #27272a;
+-    --zinc-700: #3f3f46;
++    --on-brand: #FFFFFF;
++    --brand: #24513C;
++    --brand-hover: #1D4231;
++    --brand-rgb: 36, 81, 60;
++    --brand-soft: #16281F;
++    --brand-soft-border: #45624F;
++    --green: #A8D5BA;
++    --green-hover: #C8E5D3;
++    --orange: #BF4C1C;
++    --orange-hover: #A34017;
++    --orange-rgb: 191, 76, 28;
++    --orange-text: #F3AB88;
++    --orange-soft: #332017;
++    --gray: #A3ACA6;
++    --gray-light: #C0C8C3;
++    --zinc-900: #181818;
++    --zinc-800: #383F3A;
++    --zinc-700: #82988A;
++    --nav-bg: #101611;
++    --nav-text: #E4EDE7;
++    --nav-muted: #B3C4BA;
++    --nav-active-bg: #24513C;
++    --nav-active-text: #FFFFFF;
++    --secondary-bg: #181818;
++    --secondary-text: #A8D5BA;
++    --secondary-border: #80B994;
++    --progress-track: #3E4941;
++    --progress-fill: #88BD9C;
++    --danger: #FF9B9B;
++    --danger-bg: #351E20;
++    --danger-border: #825256;
++    --danger-solid: #B91C1C;
++    --danger-hover: #991B1B;
++    --warning: #F4CB72;
++    --warning-bg: #30291C;
++    --warning-border: #756135;
++    --info: #A9C7F6;
++    --info-bg: #1A293A;
+ }
+ 
++/* Somente cores: tamanhos, grades e pontos de quebra continuam nos seus CSS. */
++:root[data-tema="claro"] {
++    color-scheme: light;
++    --bg-dark: #FAF9F6;
++    --bg-darker: #FFFFFF;
++    --bg-card: #FFFFFF;
++    --bg-input: #FFFFFF;
++    --bg-hover: #F0F4EF;
++    --text-primary: #202B24;
++    --brand-soft: #E1EDE4;
++    --brand-soft-border: #9AB9A4;
++    --green: #24513C;
++    --green-hover: #1D4231;
++    --orange-text: #9D3E17;
++    --orange-soft: #FBECE4;
++    --gray: #5B675F;
++    --gray-light: #46574B;
++    --zinc-900: #FFFFFF;
++    --zinc-800: #CFD9D1;
++    --zinc-700: #82988A;
++    --nav-bg: #24513C;
++    --nav-text: #FFFFFF;
++    --nav-muted: #D5E5DA;
++    --nav-active-bg: #FFFFFF;
++    --nav-active-text: #24513C;
++    --secondary-bg: #FFFFFF;
++    --secondary-text: #24513C;
++    --secondary-border: #24513C;
++    --progress-track: #C4D4C9;
++    --progress-fill: #24513C;
++    --danger: #A52222;
++    --danger-bg: #FCECEC;
++    --danger-border: #E3A6A6;
++    --warning: #7D4C00;
++    --warning-bg: #FFF4DA;
++    --warning-border: #C9A25C;
++    --info: #244D82;
++    --info-bg: #E9F0FA;
++}
++
+
+--- a/public/css/componentes/componentes.css
++++ b/public/css/componentes/componentes.css
+@@ -14,6 +14,9 @@
+     padding: 14px 24px;
+     border-radius: 8px;
+     border: none;
++    background-color: var(--secondary-bg);
++    color: var(--secondary-text);
++    box-shadow: inset 0 0 0 1px var(--secondary-border);
+     font-size: 16px;
+     font-weight: 600;
+     cursor: pointer;
+@@ -27,14 +30,15 @@
+ 
+ .btn-primary {
+     background-color: var(--orange);
+-    color: var(--white);
++    color: var(--on-brand);
++    box-shadow: none;
+ }
+ 
+ 
+ .btn-primary:hover {
+     background-color: var(--orange-hover);
+     transform: translateY(-2px);
+-    box-shadow: 0 8px 16px rgba(255, 140, 0, 0.3);
++    box-shadow: 0 8px 16px rgba(var(--orange-rgb), 0.3);
+ }
+ 
+ 
+@@ -63,10 +67,10 @@
+     height: 60px;
+     border-radius: 50%;
+     background-color: var(--orange);
+-    color: var(--white);
++    color: var(--on-brand);
+     border: none;
+     cursor: pointer;
+-    box-shadow: 0 4px 12px rgba(255, 140, 0, 0.4);
++    box-shadow: 0 4px 12px rgba(var(--orange-rgb), 0.4);
+     display: flex;
+     align-items: center;
+     justify-content: center;
+@@ -79,7 +83,7 @@
+ 
+ .fab:hover {
+     transform: scale(1.1);
+-    box-shadow: 0 6px 20px rgba(255, 140, 0, 0.6);
++    box-shadow: 0 6px 20px rgba(var(--orange-rgb), 0.6);
+ }
+ 
+ 
+@@ -114,7 +118,8 @@
+ 
+ .logo {
+     width: 64px;
+-    background: linear-gradient(135deg, #2ECC71 0%, #FF8C00 100%);
++    background: linear-gradient(135deg, var(--brand) 0%, var(--orange) 100%);
++    color: var(--on-brand);
+     border-radius: 12px;
+     display: flex;
+     align-items: center;
+@@ -127,7 +132,7 @@
+ .brand-name {
+     font-size: 24px;
+     font-weight: 700;
+-    color: var(--white);
++    color: var(--text-primary);
+     text-align: center;
+ }
+ 
+@@ -135,7 +140,7 @@
+ .header-logo {
+     font-size: 24px;
+     font-weight: 700;
+-    color: var(--white);
++    color: var(--nav-text);
+     text-decoration: none;
+     display: flex;
+     align-items: center;
+@@ -153,7 +158,7 @@
+ .logout-btn {
+     background: none;
+     border: none;
+-    color: var(--gray-light);
++    color: var(--nav-muted);
+     font-size: 14px;
+     cursor: pointer;
+     transition: color 0.3s;
+@@ -161,7 +166,7 @@
+ 
+ 
+ .logout-btn:hover {
+-    color: var(--white);
++    color: var(--nav-text);
+ }
+ 
+ 
+@@ -170,10 +175,11 @@
+ .header {
+     position: sticky;
+     top: 0;
+-    background-color: var(--bg-dark);
++    background-color: var(--nav-bg);
+     z-index: 100;
+     border-bottom: 1px solid var(--zinc-800);
+     padding: 16px 20px;
++    color: var(--nav-text);
+ }
+ 
+ 
+@@ -192,8 +198,8 @@
+ 
+ /* ── Botão voltar e ícones do topo ── */
+ .back-btn {
+-    background: var(--bg-card);
+-    border: 1px solid var(--zinc-800);
++    background: var(--secondary-bg);
++    border: 1px solid var(--secondary-border);
+     padding: 8px 12px;
+     border-radius: 8px;
+     display: flex;
+@@ -201,7 +207,7 @@
+     gap: 8px;
+     cursor: pointer;
+     transition: all 0.2s;
+-    color: var(--gray-light);
++    color: var(--secondary-text);
+     text-decoration: none;
+     font-size: 14px;
+ }
+@@ -222,8 +228,8 @@
+ 
+ 
+ .icon-btn {
+-    background: var(--bg-card);
+-    border: 1px solid var(--zinc-800);
++    background: var(--secondary-bg);
++    border: 1px solid var(--secondary-border);
+     width: 40px;
+     height: 40px;
+     border-radius: 8px;
+@@ -246,7 +252,7 @@
+ .icon-btn svg {
+     width: 20px;
+     height: 20px;
+-    stroke: var(--gray-light);
++    stroke: var(--secondary-text);
+     transition: stroke 0.2s;
+ }
+ 
+@@ -263,12 +269,13 @@
+     bottom: 0;
+     left: 0;
+     right: 0;
+-    background-color: var(--bg-darker);
++    background-color: var(--nav-bg);
+     border-top: 1px solid var(--zinc-800);
+     display: flex;
+     justify-content: space-around;
+     padding: 12px 0;
+     z-index: 100;
++    color: var(--nav-text);
+ }
+ 
+ 
+@@ -277,7 +284,7 @@
+     flex-direction: column;
+     align-items: center;
+     gap: 4px;
+-    color: var(--gray);
++    color: var(--nav-muted);
+     text-decoration: none;
+     cursor: pointer;
+     padding: 8px 12px;
+@@ -288,15 +295,15 @@
+ 
+ 
+ .nav-item:hover, .nav-item.active {
+-    color: var(--green);
+-    background-color: rgba(46, 204, 113, 0.1);
++    color: var(--nav-active-text);
++    background-color: var(--nav-active-bg);
+ }
+ 
+ 
+ .nav-item svg {
+     width: 24px;
+     height: 24px;
+-    stroke: var(--gray);
++    stroke: currentColor;
+     transition: stroke 0.3s;
+ }
+ 
+@@ -305,7 +312,7 @@
+ 
+ 
+ .nav-item.active svg {
+-    stroke: var(--green);
++    stroke: var(--nav-active-text);
+ }
+ 
+ 
+@@ -361,7 +368,7 @@
+ .progress-bar {
+     width: 100%;
+     height: 8px;
+-    background-color: rgba(255, 255, 255, 0.3);
++    background-color: var(--progress-track);
+     border-radius: 4px;
+     margin-top: 12px;
+     overflow: hidden;
+@@ -371,7 +378,7 @@
+ /* ⚠️ FALHA: ".progress-fill" é definida DUAS VEZES no CSS original com valores diferentes (aqui e mais abaixo). A segunda prevalece na cascata. Recomenda-se unificar. */
+ .progress-fill {
+     height: 100%;
+-    background-color: var(--white);
++    background-color: var(--progress-fill);
+     border-radius: 4px;
+     transition: width 0.3s;
+ }
+@@ -410,16 +417,16 @@
+ .stat-icon.green { color: var(--green); }
+ 
+ 
+-.stat-icon.orange { color: var(--orange); }
+-
+-
+-.stat-icon.blue { color: #3B82F6; }
++.stat-icon.orange { color: var(--orange-text); }
++
++
++.stat-icon.blue { color: var(--info); }
+ 
+ 
+ .stat-value {
+     font-size: 24px;
+     font-weight: 600;
+-    color: var(--white);
++    color: var(--text-primary);
+     margin: 0;
+ }
+ 
+@@ -434,7 +441,7 @@
+ .progress-bar {
+     flex: 1;
+     height: 8px;
+-    background-color: var(--zinc-800);
++    background-color: var(--progress-track);
+     border-radius: 999px;
+     overflow: hidden;
+ }
+@@ -442,7 +449,7 @@
+ 
+ .progress-fill {
+     height: 100%;
+-    background-color: var(--green);
++    background-color: var(--progress-fill);
+     border-radius: 999px;
+ }
+ 
+@@ -509,7 +516,7 @@
+ 
+ 
+ .close-btn:hover {
+-    color: var(--white);
++    color: var(--text-primary);
+ }
+ 
+ 
+@@ -592,7 +599,7 @@
+ 
+ .profile-option.active {
+     border-color: var(--green);
+-    background-color: rgba(46, 204, 113, 0.1);
++    background-color: var(--brand-soft);
+ }
+ 
+ 
+@@ -627,12 +634,13 @@
+ /* ── Cabeçalho dos painéis (Curador/Profissional) ── */
+ /* ✅ NOVO: Dashboard Styles */
+ .dashboard-header {
+-    background-color: var(--zinc-900);
++    background-color: var(--nav-bg);
+     border-bottom: 1px solid var(--zinc-800);
+     padding: 16px 24px;
+     position: sticky;
+     top: 0;
+     z-index: 100;
++    color: var(--nav-text);
+ }
+ 
+ 
+@@ -653,13 +661,13 @@
+ .dashboard-title-group h1 {
+     font-size: 18px;
+     margin: 0;
+-    color: var(--white);
++    color: var(--nav-text);
+ }
+ 
+ 
+ .dashboard-title-group p {
+     font-size: 14px;
+-    color: var(--gray-light);
++    color: var(--nav-muted);
+     margin: 0;
+ }
+ 
+@@ -700,8 +708,8 @@
+ 
+ 
+ .tab-btn.active {
+-    background-color: var(--orange);
+-    color: var(--white);
++    background-color: var(--brand);
++    color: var(--on-brand);
+ }
+ 
+ 
+@@ -712,7 +720,7 @@
+ 
+ 
+ .tab-btn:hover:not(.active):not(.active-green) {
+-    color: var(--white);
++    color: var(--text-primary);
+ }
+ 
+ 
+@@ -745,7 +753,7 @@
+ .content-title {
+     font-size: 16px;
+     font-weight: 500;
+-    color: var(--white);
++    color: var(--text-primary);
+     margin-bottom: 8px;
+ }
+ 
+@@ -759,7 +767,7 @@
+ .section-title {
+     font-size: 16px;
+     font-weight: 500;
+-    color: var(--white);
++    color: var(--text-primary);
+     margin: 0 0 16px 0;
+ }
+ 
+@@ -773,14 +781,14 @@
+ 
+ 
+ .alert-box.error {
+-    background-color: rgba(239, 68, 68, 0.1);
+-    border: 1px solid rgba(239, 68, 68, 0.3);
++    background-color: var(--danger-bg);
++    border: 1px solid var(--danger-border);
+ }
+ 
+ 
+ .alert-box.warning {
+-    background-color: rgba(245, 158, 11, 0.1);
+-    border: 1px solid rgba(245, 158, 11, 0.3);
++    background-color: var(--warning-bg);
++    border: 1px solid var(--warning-border);
+ }
+ 
+ 
+@@ -803,7 +811,7 @@
+ 
+ 
+ .alert-box.error .alert-title {
+-    color: #EF4444;
++    color: var(--danger);
+ }
+ 
+ 
+@@ -811,7 +819,7 @@
+ 
+ 
+ .alert-box.warning p {
+-    color: #F59E0B;
++    color: var(--warning);
+ }
+ 
+ 
+@@ -836,7 +844,7 @@
+ 
+ .alert-box li {
+     font-size: 12px;
+-    color: #F87171;
++    color: var(--danger);
+ }
+ 
+ 
+@@ -853,14 +861,14 @@
+ 
+ 
+ .status-badge.approved {
+-    background-color: rgba(46, 204, 113, 0.2);
++    background-color: var(--brand-soft);
+     color: var(--green);
+ }
+ 
+ 
+ .status-badge.rejected {
+-    background-color: rgba(239, 68, 68, 0.2);
+-    color: #EF4444;
++    background-color: var(--danger-bg);
++    color: var(--danger);
+ }
+ 
+ 
+@@ -877,7 +885,8 @@
+         left: 50%;
+         transform: translateX(-50%);
+         border-radius: 16px 16px 0 0;
+-    }
++        color: var(--nav-text);
++}
+ }
+ 
+ 
+@@ -902,8 +911,8 @@
+ }
+ 
+ .modal-content {
+-    background-color: #ffffff;
+-    color: #333333;
++    background-color: var(--bg-card);
++    color: var(--text-primary);
+     border-radius: 12px;
+     padding: 24px;
+     width: 100%;
+@@ -922,11 +931,11 @@
+     font-size: 24px;
+     line-height: 1;
+     cursor: pointer;
+-    color: #888888;
++    color: var(--gray-light);
+ }
+ 
+ .modal-close:hover {
+-    color: #000000;
++    color: var(--text-primary);
+ }
+ 
+ @keyframes modalSlideDown {
+@@ -939,3 +948,8 @@
+         transform: translateY(0);
+     }
+ }
++/* Foco de teclado e acoes secundarias: apenas cores, sem mudar as dimensoes. */
++:where(button, a, input, textarea, select):focus-visible {
++    outline: 2px solid var(--green);
++    outline-offset: 2px;
++}
+
+--- a/public/css/paginas/consumidor.css
++++ b/public/css/paginas/consumidor.css
+@@ -54,7 +54,7 @@
+ 
+ .course-card:hover {
+     transform: translateY(-4px);
+-    box-shadow: 0 8px 24px rgba(46, 204, 113, 0.2);
++    box-shadow: 0 8px 24px rgba(var(--brand-rgb), 0.2);
+ }
+ 
+ 
+@@ -74,7 +74,7 @@
+     font-size: 16px;
+     font-weight: 600;
+     margin-bottom: 8px;
+-    color: var(--white);
++    color: var(--text-primary);
+ }
+ 
+ 
+@@ -108,12 +108,13 @@
+     width: 40px;
+     height: 40px;
+     border-radius: 50%;
+-    background-color: var(--green);
++    background-color: var(--brand);
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     font-weight: 600;
+     font-size: 18px;
++    color: var(--on-brand);
+ }
+ 
+ 
+@@ -143,7 +144,7 @@
+ 
+ .post-description {
+     padding: 16px;
+-    color: var(--white);
++    color: var(--text-primary);
+     line-height: 1.6;
+ }
+ 
+@@ -170,20 +171,21 @@
+ 
+ 
+ .action-btn:hover {
+-    color: var(--white);
++    color: var(--text-primary);
+ }
+ 
+ 
+ .action-btn.liked {
+-    color: #E74C3C;
++    color: var(--danger);
+ }
+ 
+ 
+ /* Profile */
+ .profile-header {
+-    background: linear-gradient(135deg, var(--green) 0%, var(--green-hover) 100%);
++    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-hover) 100%);
+     padding: 40px 20px;
+     text-align: center;
++    color: var(--on-brand);
+ }
+ 
+ 
+@@ -192,7 +194,7 @@
+     height: 100px;
+     border-radius: 50%;
+     background-color: var(--white);
+-    color: var(--green);
++    color: var(--brand);
+     display: flex;
+     align-items: center;
+     justify-content: center;
+@@ -211,7 +213,7 @@
+ 
+ 
+ .profile-level {
+-    color: rgba(255, 255, 255, 0.9);
++    color: var(--on-brand);
+     font-size: 16px;
+ }
+ 
+@@ -260,7 +262,7 @@
+     border-radius: 20px;
+     border: 1px solid var(--zinc-800);
+     background-color: var(--bg-card);
+-    color: var(--white);
++    color: var(--text-primary);
+     cursor: pointer;
+     white-space: nowrap;
+     transition: all 0.3s;
+@@ -287,7 +289,7 @@
+     padding: 16px;
+     background: none;
+     border: none;
+-    color: var(--white);
++    color: var(--text-primary);
+     text-align: left;
+     cursor: pointer;
+     display: flex;
+@@ -325,29 +327,30 @@
+ 
+ 
+ .filter-btn.active {
+-    background-color: var(--green);
++    background-color: var(--brand);
+     border-color: var(--green);
++    color: var(--on-brand);
+ }
+ 
+ .modal-meu-espaco { max-width: 500px; max-height: 88vh; overflow-y: auto; }
+ .form-meu-espaco { display: flex; flex-direction: column; gap: 12px; }
+ .form-meu-espaco label { font-weight: 600; }
+-.form-meu-espaco input:not([type=file]) { width: 100%; padding: 12px; border-radius: 9px; border: 1px solid #555; background: #191919; color: #fff; box-sizing: border-box; }
++.form-meu-espaco input:not([type=file]) { width: 100%; padding: 12px; border-radius: 9px; border: 1px solid var(--zinc-800); background: var(--bg-card); color: var(--text-primary); box-sizing: border-box; }
+ .form-meu-espaco input[type=file] { max-width: 100%; }
+ .preview-foto, #user-profile-avatar { overflow: hidden; }
+-.preview-foto { width: 96px; height: 96px; border-radius: 50%; background: #2ecc71; color: #111; font-size: 36px; display: flex; align-items: center; justify-content: center; margin: 0 auto; }
++.preview-foto { width: 96px; height: 96px; border-radius: 50%; background: var(--brand); color: var(--on-brand); font-size: 36px; display: flex; align-items: center; justify-content: center; margin: 0 auto; }
+ .preview-foto img, #user-profile-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+-.btn-salvar-perfil { background: #2ecc71; color: #111; border: none; border-radius: 9px; padding: 13px; font-weight: 700; cursor: pointer; }
+-.btn-secundario { background: transparent; border: 1px solid #ff8c00; color: #ff8c00; border-radius: 9px; padding: 10px; cursor: pointer; }
++.btn-salvar-perfil { background: var(--orange); color: var(--on-brand); border: none; border-radius: 9px; padding: 13px; font-weight: 700; cursor: pointer; }
++.btn-secundario { background: var(--secondary-bg); border: 1px solid var(--secondary-border); color: var(--secondary-text); border-radius: 9px; padding: 10px; cursor: pointer; }
+ .mensagem-perfil { min-height: 20px; margin: 0; }
+-.mensagem-perfil.erro { color: #ff7777; }
+-.mensagem-perfil.sucesso { color: #2ecc71; }
+-.favorito-botao { border: 1px solid #2ecc71; background: #191919; color: #2ecc71; border-radius: 8px; padding: 7px 11px; cursor: pointer; }
+-.favorito-botao.ativo { color: #111; background: #2ecc71; }
++.mensagem-perfil.erro { color: var(--danger); }
++.mensagem-perfil.sucesso { color: var(--green); }
++.favorito-botao { border: 1px solid var(--green); background: var(--secondary-bg); color: var(--green); border-radius: 8px; padding: 7px 11px; cursor: pointer; }
++.favorito-botao.ativo { color: var(--on-brand); background: var(--brand); }
+ .favoritos-secao { margin: 25px 0; }
+ .favoritos-lista { display: flex; flex-direction: column; gap: 10px; }
+-.favorito-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px; border: 1px solid #333; border-radius: 9px; }
+-.favorito-item a { color: #2ecc71; }
++.favorito-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--zinc-800); border-radius: 9px; }
++.favorito-item a { color: var(--green); }
+ 
+ /* MEU ESPAÇO: apresentação dos dados e favoritos; sem alterar os cards antigos. */
+ .favoritos-secao { display: grid; gap: 18px; }
+@@ -365,8 +368,8 @@
+     overflow-wrap: anywhere;
+ }
+ .dados-conta-rotulo { font-size: 13px; color: var(--gray-light); }
+-.dados-conta-linha strong { font-size: 15px; color: var(--white); }
+-.erro-carregamento { color: #ff8585; }
++.dados-conta-linha strong { font-size: 15px; color: var(--text-primary); }
++.erro-carregamento { color: var(--danger); }
+ .favoritos-lista:empty::after {
+     content: 'Carregando favoritos...'; color: var(--gray-light); font-size: 14px;
+ }
+@@ -384,14 +387,14 @@
+ 
+ #modal-editar-perfil,
+ .modal-editar-perfil {
+-    color: #f5f5f5;
++    color: var(--text-primary);
+ }
+ 
+ #modal-editar-perfil .modal-content,
+ .modal-editar-perfil .modal-content {
+-    background-color: #181818 !important;
+-    color: #f5f5f5 !important;
+-    border: 1px solid #333;
++    background-color: var(--bg-card) !important;
++    color: var(--text-primary) !important;
++    border: 1px solid var(--zinc-800);
+     border-radius: 16px;
+ }
+ 
+@@ -403,26 +406,26 @@
+ .modal-editar-perfil h3,
+ .modal-editar-perfil label,
+ .modal-editar-perfil p {
+-    color: #f5f5f5 !important;
++    color: var(--text-primary) !important;
+ }
+ 
+ #modal-editar-perfil input,
+ .modal-editar-perfil input {
+-    background-color: #252525 !important;
+-    color: #ffffff !important;
+-    border: 1px solid #444 !important;
++    background-color: var(--bg-input) !important;
++    color: var(--text-primary) !important;
++    border: 1px solid var(--zinc-800) !important;
+     border-radius: 8px;
+     padding: 10px 12px;
+ }
+ 
+ #modal-editar-perfil input::placeholder,
+ .modal-editar-perfil input::placeholder {
+-    color: #aaaaaa !important;
++    color: var(--gray-light) !important;
+ }
+ 
+ #modal-editar-perfil input:focus,
+ .modal-editar-perfil input:focus {
+-    border-color: #2ecc71 !important;
++    border-color: var(--green) !important;
+     outline: none;
+ }
+ 
+@@ -434,9 +437,9 @@
+ /* Modal Editar Meu Espaço */
+ 
+ #editar-perfil-modal .modal-content {
+-    background: #181818 !important;
+-    color: #ffffff !important;
+-    border: 1px solid #333333;
++    background: var(--bg-card) !important;
++    color: var(--text-primary) !important;
++    border: 1px solid var(--zinc-800);
+     border-radius: 16px;
+     padding: 24px;
+ }
+@@ -444,29 +447,29 @@
+ #editar-perfil-modal .modal-title,
+ #editar-perfil-modal label,
+ #editar-perfil-modal p {
+-    color: #ffffff !important;
++    color: var(--text-primary) !important;
+ }
+ 
+ #editar-perfil-modal input[type="text"],
+ #editar-perfil-modal input[type="email"] {
+-    background: #252525 !important;
+-    color: #ffffff !important;
+-    border: 1px solid #555555 !important;
++    background: var(--bg-input) !important;
++    color: var(--text-primary) !important;
++    border: 1px solid var(--zinc-800) !important;
+     border-radius: 8px;
+     padding: 12px;
+ }
+ 
+ #editar-perfil-modal input[type="file"] {
+-    color: #ffffff !important;
++    color: var(--text-primary) !important;
+ }
+ 
+ #editar-perfil-modal .close-btn {
+-    color: #ffffff !important;
++    color: var(--text-primary) !important;
+ }
+ 
+ #editar-perfil-modal .btn-salvar-perfil {
+-    background: #2ecc71;
+-    color: #111111;
++    background: var(--orange);
++    color: var(--on-brand);
+     border: none;
+     border-radius: 8px;
+     padding: 12px;
+@@ -475,9 +478,9 @@
+ 
+ #editar-perfil-modal .btn-restaurar-foto,
+ #editar-perfil-modal .btn-secundario {
+-    background: #303030;
+-    color: #ffffff;
+-    border: 1px solid #555555;
++    background: var(--secondary-bg);
++    color: var(--secondary-text);
++    border: 1px solid var(--secondary-border);
+     border-radius: 8px;
+     padding: 10px;
+ }
+@@ -488,8 +491,8 @@
+     gap: 8px;
+     margin: 0 0 18px;
+     padding: 6px;
+-    background: #191919;
+-    border: 1px solid #343434;
++    background: var(--bg-card);
++    border: 1px solid var(--zinc-800);
+     border-radius: 14px;
+ }
+ .meu-espaco-aba {
+@@ -497,24 +500,24 @@
+     min-width: 0;
+     padding: 12px 8px;
+     background: transparent;
+-    color: #d4d4d4;
++    color: var(--gray-light);
+     border: 1px solid transparent;
+     border-radius: 10px;
+     font: inherit;
+     font-weight: 600;
+     cursor: pointer;
+ }
+-.meu-espaco-aba:hover { background: #282828; color: #fff; }
++.meu-espaco-aba:hover { background: var(--bg-hover); color: var(--text-primary); }
+ .meu-espaco-aba.ativa {
+-    background: #2ecc71;
+-    color: #121212;
+-}
+-.meu-espaco-aba:focus-visible { outline: 2px solid #ff8c00; outline-offset: 2px; }
++    background: var(--brand);
++    color: var(--on-brand);
++}
++.meu-espaco-aba:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+ .meu-espaco-painel[hidden] { display: none !important; }
+-.meu-espaco-painel { color: #f5f5f5; }
+-.meu-espaco-ajuda { color: #c8c8c8; margin: 8px 0 18px; }
++.meu-espaco-painel { color: var(--text-primary); }
++.meu-espaco-ajuda { color: var(--gray-light); margin: 8px 0 18px; }
+ #mensagem-meu-espaco:empty { display: none; }
+-#mensagem-meu-espaco:not(:empty) { padding: 10px 12px; margin: 0 0 14px; border-radius: 8px; background: #1c1c1c; }
++#mensagem-meu-espaco:not(:empty) { padding: 10px 12px; margin: 0 0 14px; border-radius: 8px; background: var(--bg-card); }
+ @media (max-width: 420px) {
+     .meu-espaco-abas { gap: 3px; padding: 4px; }
+     .meu-espaco-aba { font-size: 12px; padding: 11px 3px; }
+@@ -551,7 +554,7 @@
+     border: 1px solid var(--zinc-800);
+     border-radius: 8px;
+     background: var(--bg-card);
+-    color: var(--white);
++    color: var(--text-primary);
+     font: inherit;
+     resize: vertical;
+ }
+@@ -559,3 +562,15 @@
+ .post-campos:disabled {
+     opacity: 0.6;
+ }
++/* Controles existentes de Configuracoes e o novo botao de tema. */
++#painel-configuracoes .editar-perfil-acao {
++    background: var(--secondary-bg);
++    border-color: var(--secondary-border);
++    color: var(--secondary-text);
++}
++#alternar-tema {
++    display: block;
++    width: 100%;
++    margin-bottom: 16px;
++    font: inherit;
++}
+
+--- a/public/css/paginas/curador.css
++++ b/public/css/paginas/curador.css
+@@ -25,7 +25,7 @@
+ .author-details h4 {
+     font-size: 14px;
+     font-weight: 500;
+-    color: var(--white);
++    color: var(--text-primary);
+     margin: 0;
+ }
+ 
+@@ -45,14 +45,14 @@
+ 
+ 
+ .content-badge.course {
+-    background-color: rgba(46, 204, 113, 0.2);
++    background-color: var(--brand-soft);
+     color: var(--green);
+ }
+ 
+ 
+ .content-badge.recipe {
+-    background-color: rgba(59, 130, 246, 0.2);
+-    color: #3B82F6;
++    background-color: var(--info-bg);
++    color: var(--info);
+ }
+ 
+ 
+@@ -90,33 +90,35 @@
+ 
+ .btn-reject {
+     flex: 1;
+-    background-color: #DC2626;
+-    color: var(--white);
++    background-color: var(--danger-solid);
++    color: var(--on-brand);
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     gap: 8px;
++    box-shadow: none;
+ }
+ 
+ 
+ .btn-reject:hover {
+-    background-color: #B91C1C;
++    background-color: var(--danger-hover);
+ }
+ 
+ 
+ .btn-approve {
+     flex: 1;
+-    background-color: var(--green);
+-    color: var(--white);
++    background-color: var(--orange);
++    color: var(--on-brand);
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     gap: 8px;
++    box-shadow: none;
+ }
+ 
+ 
+ .btn-approve:hover {
+-    background-color: var(--green-hover);
++    background-color: var(--orange-hover);
+ }
+ 
+ 
+@@ -161,7 +163,7 @@
+ .compact-title {
+     font-size: 14px;
+     font-weight: 500;
+-    color: var(--white);
++    color: var(--text-primary);
+     margin: 0 0 4px 0;
+ }
+ 
+@@ -180,5 +182,5 @@
+ }
+ 
+ 
+-.stat-icon.red { color: #EF4444; }
++.stat-icon.red { color: var(--danger); }
+ 
+
+--- a/public/css/paginas/profissional.css
++++ b/public/css/paginas/profissional.css
+@@ -50,7 +50,7 @@
+ .create-action-title {
+     font-size: 14px;
+     font-weight: 500;
+-    color: var(--white);
++    color: var(--text-primary);
+     margin: 0;
+     text-align: center;
+ }
+@@ -66,8 +66,8 @@
+ 
+ /* Payment Card */
+ .payment-card {
+-    background: linear-gradient(135deg, rgba(46, 204, 113, 0.2), rgba(46, 204, 113, 0.05));
+-    border: 1px solid rgba(46, 204, 113, 0.3);
++    background: var(--brand-soft);
++    border: 1px solid var(--brand-soft-border);
+     border-radius: 12px;
+     padding: 24px;
+     margin-bottom: 24px;
+@@ -85,7 +85,7 @@
+ .payment-header h3 {
+     font-size: 16px;
+     font-weight: 500;
+-    color: var(--white);
++    color: var(--text-primary);
+     margin: 0;
+ }
+ 
+@@ -124,7 +124,7 @@
+ .chart-container h3 {
+     font-size: 16px;
+     font-weight: 500;
+-    color: var(--white);
++    color: var(--text-primary);
+     margin: 0 0 16px 0;
+ }
+ 
+@@ -149,7 +149,7 @@
+ 
+ .chart-bar {
+     width: 100%;
+-    background: linear-gradient(to top, var(--green), rgba(46, 204, 113, 0.6));
++    background: linear-gradient(to top, var(--brand), rgba(var(--brand-rgb), 0.6));
+     border-radius: 4px 4px 0 0;
+     transition: all 0.3s;
+     position: relative;
+@@ -157,7 +157,7 @@
+ 
+ 
+ .chart-bar:hover {
+-    background: linear-gradient(to top, var(--orange), rgba(255, 140, 0, 0.6));
++    background: linear-gradient(to top, var(--orange), rgba(var(--orange-rgb), 0.6));
+ }
+ 
+ 
+@@ -199,7 +199,7 @@
+ .performance-title {
+     font-size: 14px;
+     font-weight: 500;
+-    color: var(--white);
++    color: var(--text-primary);
+     margin: 0 0 4px 0;
+ }
+ 
+@@ -225,24 +225,24 @@
+ }
+ 
+ 
+-.stat-icon.yellow { color: #F59E0B; }
++.stat-icon.yellow { color: var(--warning); }
+ 
+ 
+ .tab-btn.active-green {
+-    background-color: var(--green);
+-    color: var(--white);
++    background-color: var(--brand);
++    color: var(--on-brand);
+ }
+ 
+ 
+ .alert-box.info {
+-    background: linear-gradient(to right, rgba(46, 204, 113, 0.1), rgba(255, 140, 0, 0.1));
+-    border: 1px solid rgba(46, 204, 113, 0.3);
++    background: var(--brand-soft);
++    border: 1px solid var(--brand-soft-border);
+ }
+ 
+ 
+ .status-badge.pending {
+-    background-color: rgba(245, 158, 11, 0.2);
+-    color: #F59E0B;
++    background-color: var(--warning-bg);
++    color: var(--warning);
+ }
+ 
+ 
+@@ -252,12 +252,12 @@
+ 
+ 
+ .create-icon-circle.green {
+-    background-color: rgba(46, 204, 113, 0.1);
++    background-color: var(--brand-soft);
+ }
+ 
+ 
+ .create-icon-circle.orange {
+-    background-color: rgba(255, 140, 0, 0.1);
++    background-color: var(--orange-soft);
+ }
+ 
+ 
+@@ -267,6 +267,6 @@
+ 
+ 
+ .create-icon-circle.orange svg {
+-    color: var(--orange);
+-}
+-
++    color: var(--orange-text);
++}
++
+
+--- a/views/consumidor/about.ejs
++++ b/views/consumidor/about.ejs
+@@ -10,7 +10,8 @@
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Sobre - AFASA SYSTEMS</title>
+         <!-- Carrega o CSS consolidado (main.css), que por sua vez importa base/ + components/ + o CSS específico deste perfil -->
+-<link rel="stylesheet" href="/css/principal.css">
++<script src="/js/tema.js"></script>
++    <link rel="stylesheet" href="/css/principal.css">
+ </head>
+ <body>
+         <!-- Cabeçalho da página: botão voltar (quando existe) + logo -->
+@@ -30,8 +31,8 @@
+ 
+     <div class="container">
+         <div style="padding: 24px 20px 100px;">
+-            <div style="background: linear-gradient(135deg, var(--green) 0%, var(--green-hover) 100%); padding: 40px 20px; border-radius: 16px; text-align: center; margin-bottom: 24px;">
+-                <div style="width: 80px; height: 80px; background: white; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 40px; font-weight: 700; color: var(--green);">AF</div>
++            <div style="background: linear-gradient(135deg, var(--brand) 0%, var(--brand-hover) 100%); padding: 40px 20px; border-radius: 16px; text-align: center; margin-bottom: 24px; color: var(--on-brand);">
++                <div style="width: 80px; height: 80px; background: white; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 40px; font-weight: 700; color: var(--brand);">AF</div>
+                 <h1 style="font-size: 32px; margin-bottom: 8px;">AFASA SYSTEMS</h1>
+                 <p style="opacity: 0.9;">Soluções em Sustentabilidade</p>
+             </div>
+@@ -53,10 +54,10 @@
+             <div style="background: var(--bg-card); border-radius: 12px; padding: 24px; margin-bottom: 16px; border: 1px solid var(--zinc-800);">
+                 <h2 style="font-size: 20px; margin-bottom: 12px;">Valores</h2>
+                 <div style="display: flex; flex-direction: column; gap: 12px; color: var(--gray-light); line-height: 1.8;">
+-                    <div>🌱 <strong style="color: white;">Sustentabilidade:</strong> Respeito ao meio ambiente em todas as ações</div>
+-                    <div>💚 <strong style="color: white;">Acessibilidade:</strong> Conhecimento gratuito para todos</div>
+-                    <div>🤝 <strong style="color: white;">Comunidade:</strong> Crescimento através da troca de experiências</div>
+-                    <div>📚 <strong style="color: white;">Educação:</strong> Aprendizado contínuo e prático</div>
++                    <div>🌱 <strong style="color: var(--text-primary);">Sustentabilidade:</strong> Respeito ao meio ambiente em todas as ações</div>
++                    <div>💚 <strong style="color: var(--text-primary);">Acessibilidade:</strong> Conhecimento gratuito para todos</div>
++                    <div>🤝 <strong style="color: var(--text-primary);">Comunidade:</strong> Crescimento através da troca de experiências</div>
++                    <div>📚 <strong style="color: var(--text-primary);">Educação:</strong> Aprendizado contínuo e prático</div>
+                 </div>
+             </div>
+ 
+
+--- a/views/consumidor/calculator.ejs
++++ b/views/consumidor/calculator.ejs
+@@ -10,7 +10,8 @@
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Calculadora de Impacto - AFASA SYSTEMS</title>
+         <!-- Carrega o CSS consolidado (main.css), que por sua vez importa base/ + components/ + o CSS específico deste perfil -->
+-<link rel="stylesheet" href="/css/principal.css">
++<script src="/js/tema.js"></script>
++    <link rel="stylesheet" href="/css/principal.css">
+ </head>
+ <body>
+         <!-- Cabeçalho da página: botão voltar (quando existe) + logo -->
+@@ -68,7 +69,7 @@
+             <div id="results" style="display: none; margin-top: 32px;">
+                 <h2 style="font-size: 24px; margin-bottom: 20px; text-align: center; color: var(--green);">✨ Seus Resultados</h2>
+ 
+-                <div style="background: linear-gradient(135deg, var(--green) 0%, var(--green-hover) 100%); border-radius: 16px; padding: 24px; margin-bottom: 20px; text-align: center;">
++                <div style="background: linear-gradient(135deg, var(--brand) 0%, var(--brand-hover) 100%); border-radius: 16px; padding: 24px; margin-bottom: 20px; text-align: center; color: var(--on-brand);">
+                     <div style="font-size: 48px; font-weight: 700; margin-bottom: 8px;" id="money-saved">R$ 0</div>
+                     <div style="font-size: 18px; opacity: 0.9;">Economia Mensal</div>
+                 </div>
+@@ -93,7 +94,7 @@
+                 </div>
+ 
+                 <div style="background: var(--bg-card); border-radius: 12px; padding: 20px; margin-top: 20px; border: 1px solid var(--zinc-800);">
+-                    <h3 style="font-size: 18px; margin-bottom: 12px; color: var(--orange);">🏆 Conquistas Desbloqueadas</h3>
++                    <h3 style="font-size: 18px; margin-bottom: 12px; color: var(--orange-text);">🏆 Conquistas Desbloqueadas</h3>
+                     <div id="achievements" style="display: flex; flex-direction: column; gap: 12px;">
+                         <!-- Achievements will be added here -->
+                     </div>
+@@ -175,16 +176,16 @@
+             achievementsDiv.innerHTML = '';
+ 
+             if (totalFood >= 5) {
+-                achievementsDiv.innerHTML += '<div style="color: var(--gray-light);">🌟 <strong style="color: white;">Eco Warrior</strong> - Salvou mais de 5kg de alimentos!</div>';
++                achievementsDiv.innerHTML += '<div style="color: var(--gray-light);">🌟 <strong style="color: var(--text-primary);">Eco Warrior</strong> - Salvou mais de 5kg de alimentos!</div>';
+             }
+             if (composting === 'sim') {
+-                achievementsDiv.innerHTML += '<div style="color: var(--gray-light);">♻️ <strong style="color: white;">Compostador</strong> - Reduzindo resíduos orgânicos!</div>';
++                achievementsDiv.innerHTML += '<div style="color: var(--gray-light);">♻️ <strong style="color: var(--text-primary);">Compostador</strong> - Reduzindo resíduos orgânicos!</div>';
+             }
+             if (waterSaved >= 100) {
+-                achievementsDiv.innerHTML += '<div style="color: var(--gray-light);">💧 <strong style="color: white;">Guardião da Água</strong> - Economizou mais de 100L!</div>';
++                achievementsDiv.innerHTML += '<div style="color: var(--gray-light);">💧 <strong style="color: var(--text-primary);">Guardião da Água</strong> - Economizou mais de 100L!</div>';
+             }
+             if (finalMoney >= 200) {
+-                achievementsDiv.innerHTML += '<div style="color: var(--gray-light);">💰 <strong style="color: white;">Poupador Expert</strong> - Economia acima de R$ 200!</div>';
++                achievementsDiv.innerHTML += '<div style="color: var(--gray-light);">💰 <strong style="color: var(--text-primary);">Poupador Expert</strong> - Economia acima de R$ 200!</div>';
+             }
+ 
+             if (achievementsDiv.innerHTML === '') {
+
+--- a/views/consumidor/community.ejs
++++ b/views/consumidor/community.ejs
+@@ -11,6 +11,7 @@
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Comunidade - AFASA SYSTEMS</title>
+     <!-- Carrega o CSS consolidado (main.css), que por sua vez importa base/ + components/ + o CSS específico deste perfil -->
++    <script src="/js/tema.js"></script>
+     <link rel="stylesheet" href="/css/principal.css">
+ </head>
+ 
+@@ -126,7 +127,7 @@
+                     <div style="display: flex; gap: 12px;">
+                         <div style="font-size: 24px;">🎉</div>
+                         <div style="flex: 1;">
+-                            <div style="font-weight: 600; margin-bottom: 4px; color: var(--white);">Nova Conquista Desbloqueada!</div>
++                            <div style="font-weight: 600; margin-bottom: 4px; color: var(--text-primary);">Nova Conquista Desbloqueada!</div>
+                             <div style="color: var(--gray-light); font-size: 14px; margin-bottom: 8px;">Você completou o curso "Como Montar Sua Horta em Casa"</div>
+                             <div style="color: var(--gray); font-size: 12px;">Há 2 horas</div>
+                         </div>
+@@ -137,7 +138,7 @@
+                     <div style="display: flex; gap: 12px;">
+                         <div style="font-size: 24px;">❤️</div>
+                         <div style="flex: 1;">
+-                            <div style="font-weight: 600; margin-bottom: 4px; color: var(--white);">Seu post recebeu 50 curtidas!</div>
++                            <div style="font-weight: 600; margin-bottom: 4px; color: var(--text-primary);">Seu post recebeu 50 curtidas!</div>
+                             <div style="color: var(--gray-light); font-size: 14px; margin-bottom: 8px;">"Minha primeira colheita de tomates 🍅"</div>
+                             <div style="color: var(--gray); font-size: 12px;">Há 5 horas</div>
+                         </div>
+@@ -148,7 +149,7 @@
+                     <div style="display: flex; gap: 12px;">
+                         <div style="font-size: 24px;">💬</div>
+                         <div style="flex: 1;">
+-                            <div style="font-weight: 600; margin-bottom: 4px; color: var(--white);">Novo comentário no seu post</div>
++                            <div style="font-weight: 600; margin-bottom: 4px; color: var(--text-primary);">Novo comentário no seu post</div>
+                             <div style="color: var(--gray-light); font-size: 14px; margin-bottom: 8px;">Maria Silva comentou: "Ficou incrível! Quais foram os cuidados?"</div>
+                             <div style="color: var(--gray); font-size: 12px;">Há 1 dia</div>
+                         </div>
+@@ -159,7 +160,7 @@
+                     <div style="display: flex; gap: 12px;">
+                         <div style="font-size: 24px;">📚</div>
+                         <div style="flex: 1;">
+-                            <div style="font-weight: 600; margin-bottom: 4px; color: var(--white);">Novo curso disponível!</div>
++                            <div style="font-weight: 600; margin-bottom: 4px; color: var(--text-primary);">Novo curso disponível!</div>
+                             <div style="color: var(--gray-light); font-size: 14px; margin-bottom: 8px;">"Horta de Inverno: Plantas Resistentes ao Frio"</div>
+                             <div style="color: var(--gray); font-size: 12px;">Há 2 dias</div>
+                         </div>
+@@ -170,7 +171,7 @@
+                     <div style="display: flex; gap: 12px;">
+                         <div style="font-size: 24px;">🏆</div>
+                         <div style="flex: 1;">
+-                            <div style="font-weight: 600; margin-bottom: 4px; color: var(--white);">Parabéns! Você subiu de nível!</div>
++                            <div style="font-weight: 600; margin-bottom: 4px; color: var(--text-primary);">Parabéns! Você subiu de nível!</div>
+                             <div style="color: var(--gray-light); font-size: 14px; margin-bottom: 8px;">Agora você é Nível 5 - Jardineiro Avançado 🌿</div>
+                             <div style="color: var(--gray); font-size: 12px;">Há 3 dias</div>
+                         </div>
+@@ -181,7 +182,7 @@
+                     <div style="display: flex; gap: 12px;">
+                         <div style="font-size: 24px;">🌱</div>
+                         <div style="flex: 1;">
+-                            <div style="font-weight: 600; margin-bottom: 4px; color: var(--white);">Lembrete: Hora de regar!</div>
++                            <div style="font-weight: 600; margin-bottom: 4px; color: var(--text-primary);">Lembrete: Hora de regar!</div>
+                             <div style="color: var(--gray-light); font-size: 14px; margin-bottom: 8px;">Suas plantas de manjericão e alface precisam de água</div>
+                             <div style="color: var(--gray); font-size: 12px;">Há 3 dias</div>
+                         </div>
+@@ -194,7 +195,7 @@
+             </div>
+ 
+             <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--zinc-800);">
+-                <button onclick="marcarNotificacoesLidas()" class="btn" style="background: var(--zinc-900); color: var(--white); width: 100%;">
++                <button onclick="marcarNotificacoesLidas()" class="btn" style="background: var(--secondary-bg); color: var(--secondary-text); width: 100%;">
+                     Marcar todas como lidas
+                 </button>
+             </div>
+
+--- a/views/consumidor/consumidor_conteudo.ejs
++++ b/views/consumidor/consumidor_conteudo.ejs
+@@ -5,7 +5,8 @@
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>📚 Conteúdo do Curso - AFASA SYSTEMS</title>
+         <!-- Carrega o CSS consolidado (main.css), que por sua vez importa base/ + components/ + o CSS específico deste perfil -->
+-<link rel="stylesheet" href="/css/principal.css">
++<script src="/js/tema.js"></script>
++    <link rel="stylesheet" href="/css/principal.css">
+ </head>
+ <body data-tela="conteudo">
+ <div class="header">
+
+--- a/views/consumidor/consumidor_curso.ejs
++++ b/views/consumidor/consumidor_curso.ejs
+@@ -5,7 +5,8 @@
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>📎 Materiais de Estudo - AFASA SYSTEMS</title>
+        
+-<link rel="stylesheet" href="/css/principal.css">
++<script src="/js/tema.js"></script>
++    <link rel="stylesheet" href="/css/principal.css">
+ </head>
+ <body data-tela="materiais">
+ <div class="header">
+
+--- a/views/consumidor/course.ejs
++++ b/views/consumidor/course.ejs
+@@ -10,7 +10,8 @@
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Curso - AFASA SYSTEMS</title>
+         <!-- Carrega o CSS consolidado (main.css), que por sua vez importa base/ + components/ + o CSS específico deste perfil -->
+-<link rel="stylesheet" href="/css/principal.css">
++<script src="/js/tema.js"></script>
++    <link rel="stylesheet" href="/css/principal.css">
+ </head>
+ <body>
+         <!-- Cabeçalho da página: botão voltar (quando existe) + logo -->
+@@ -34,12 +35,12 @@
+             <!-- Video Player -->
+             <div style="background: #000; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; position: relative;">
+                 <img src="https://images.unsplash.com/photo-1619366465010-a41d3c97ac4e?w=800" style="width: 100%; height: 100%; object-fit: cover;" alt="Video">
+-                <button id="reproduzir-curso" style="position: absolute; width: 80px; height: 80px; border-radius: 50%; background: var(--orange); border: none; color: white; font-size: 32px; cursor: pointer;">▶️</button>
++                <button id="reproduzir-curso" style="position: absolute; width: 80px; height: 80px; border-radius: 50%; background: var(--orange); border: none; color: var(--on-brand); font-size: 32px; cursor: pointer;">▶️</button>
+             </div>
+ 
+             <div style="padding: 24px 20px;">
+                 <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap;">
+-                    <span id="detalhe-categoria" style="background: var(--green); color: white; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 600;">🌱 HORTA EM CASA</span>
++                    <span id="detalhe-categoria" style="background: var(--brand); color: var(--on-brand); padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 600;">🌱 HORTA EM CASA</span>
+                     <span id="detalhe-tempo" style="color: var(--gray);">⏱️ 18:45</span>
+                     <span id="detalhe-nivel" style="color: var(--gray);">📚 Iniciante</span>
+                 </div>
+@@ -79,7 +80,7 @@
+                 <div style="background: var(--bg-card); border-radius: 12px; padding: 20px; margin-top: 32px; border: 1px solid var(--zinc-800);">
+                     <h3 style="font-size: 18px; margin-bottom: 12px;">👨‍🏫 Sobre o Instrutor</h3>
+                     <div style="display: flex; gap: 16px; align-items: center;">
+-                        <div id="detalhe-avatar" style="width: 60px; height: 60px; border-radius: 50%; background: var(--green); display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 600;">AF</div>
++                        <div id="detalhe-avatar" style="width: 60px; height: 60px; border-radius: 50%; background: var(--brand); display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 600;">AF</div>
+                         <div>
+                             <div id="detalhe-autor" style="font-weight: 600; margin-bottom: 4px;">Equipe AFASA SYSTEMS</div>
+                             <div id="detalhe-autor-info" style="color: var(--gray); font-size: 14px;">Especialistas em Sustentabilidade</div>
+
+--- a/views/consumidor/create-post.ejs
++++ b/views/consumidor/create-post.ejs
+@@ -11,6 +11,7 @@
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Criar Post - AFASA SYSTEMS</title>
+     <!-- Carrega o CSS consolidado (main.css), que por sua vez importa base/ + components/ + o CSS específico deste perfil -->
++    <script src="/js/tema.js"></script>
+     <link rel="stylesheet" href="/css/principal.css">
+ </head>
+ 
+@@ -45,7 +46,7 @@
+                 </div>
+                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px;">
+                     <a href="community.html" class="btn"
+-                        style="background: var(--zinc-900); color: var(--white);">CANCELAR</a>
++                        style="background: var(--secondary-bg); color: var(--secondary-text);">CANCELAR</a>
+                     <button type="submit" class="btn btn-primary">📤 PUBLICAR</button>
+                 </div>
+             </form>
+
+--- a/views/consumidor/home.ejs
++++ b/views/consumidor/home.ejs
+@@ -10,7 +10,8 @@
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Home - AFASA SYSTEMS</title>
+         <!-- Carrega o CSS consolidado (main.css), que por sua vez importa base/ + components/ + o CSS específico deste perfil -->
+-<link rel="stylesheet" href="/css/principal.css">
++<script src="/js/tema.js"></script>
++    <link rel="stylesheet" href="/css/principal.css">
+ </head>
+ <body>
+         <!-- Cabeçalho da página: botão voltar (quando existe) + logo -->
+@@ -276,13 +277,13 @@
+             <div style="display: grid; gap: 16px;">
+                 <a href="calculator.html" class="stat-card" style="text-align: left; padding: 20px; cursor: pointer; text-decoration: none;">
+                     <div style="font-size: 48px; margin-bottom: 12px;">📊</div>
+-                    <div style="font-size: 18px; font-weight: 600; margin-bottom: 8px; color: var(--white);">Calculadora de Impacto</div>
++                    <div style="font-size: 18px; font-weight: 600; margin-bottom: 8px; color: var(--text-primary);">Calculadora de Impacto</div>
+                     <div class="stat-label">Calcule sua economia e impacto ambiental</div>
+                 </a>
+ 
+                 <a href="plant-guide.html" class="stat-card" style="text-align: left; padding: 20px; cursor: pointer; text-decoration: none;">
+                     <div style="font-size: 48px; margin-bottom: 12px;">🌿</div>
+-                    <div style="font-size: 18px; font-weight: 600; margin-bottom: 8px; color: var(--white);">Guia de Plantas</div>
++                    <div style="font-size: 18px; font-weight: 600; margin-bottom: 8px; color: var(--text-primary);">Guia de Plantas</div>
+                     <div class="stat-label">Biblioteca completa com 8 plantas</div>
+                 </a>
+ 
+@@ -309,7 +310,7 @@
+                     <div style="display: flex; gap: 12px;">
+                         <div style="font-size: 24px;">🎉</div>
+                         <div style="flex: 1;">
+-                            <div style="font-weight: 600; margin-bottom: 4px; color: var(--white);">Nova Conquista Desbloqueada!</div>
++                            <div style="font-weight: 600; margin-bottom: 4px; color: var(--text-primary);">Nova Conquista Desbloqueada!</div>
+                             <div style="color: var(--gray-light); font-size: 14px; margin-bottom: 8px;">Você completou o curso "Como Montar Sua Horta em Casa"</div>
+                             <div style="color: var(--gray); font-size: 12px;">Há 2 horas</div>
+                         </div>
+@@ -320,7 +321,7 @@
+                     <div style="display: flex; gap: 12px;">
+                         <div style="font-size: 24px;">❤️</div>
+                         <div style="flex: 1;">
+-                            <div style="font-weight: 600; margin-bottom: 4px; color: var(--white);">Seu post recebeu 50 curtidas!</div>
++                            <div style="font-weight: 600; margin-bottom: 4px; color: var(--text-primary);">Seu post recebeu 50 curtidas!</div>
+                             <div style="color: var(--gray-light); font-size: 14px; margin-bottom: 8px;">"Minha primeira colheita de tomates 🍅"</div>
+                             <div style="color: var(--gray); font-size: 12px;">Há 5 horas</div>
+                         </div>
+@@ -331,7 +332,7 @@
+                     <div style="display: flex; gap: 12px;">
+                         <div style="font-size: 24px;">💬</div>
+                         <div style="flex: 1;">
+-                            <div style="font-weight: 600; margin-bottom: 4px; color: var(--white);">Novo comentário no seu post</div>
++                            <div style="font-weight: 600; margin-bottom: 4px; color: var(--text-primary);">Novo comentário no seu post</div>
+                             <div style="color: var(--gray-light); font-size: 14px; margin-bottom: 8px;">Maria Silva comentou: "Ficou incrível! Quais foram os cuidados?"</div>
+                             <div style="color: var(--gray); font-size: 12px;">Há 1 dia</div>
+                         </div>
+@@ -342,7 +343,7 @@
+                     <div style="display: flex; gap: 12px;">
+                         <div style="font-size: 24px;">📚</div>
+                         <div style="flex: 1;">
+-                            <div style="font-weight: 600; margin-bottom: 4px; color: var(--white);">Novo curso disponível!</div>
++                            <div style="font-weight: 600; margin-bottom: 4px; color: var(--text-primary);">Novo curso disponível!</div>
+                             <div style="color: var(--gray-light); font-size: 14px; margin-bottom: 8px;">"Horta de Inverno: Plantas Resistentes ao Frio"</div>
+                             <div style="color: var(--gray); font-size: 12px;">Há 2 dias</div>
+                         </div>
+@@ -353,7 +354,7 @@
+                     <div style="display: flex; gap: 12px;">
+                         <div style="font-size: 24px;">🏆</div>
+                         <div style="flex: 1;">
+-                            <div style="font-weight: 600; margin-bottom: 4px; color: var(--white);">Parabéns! Você subiu de nível!</div>
++                            <div style="font-weight: 600; margin-bottom: 4px; color: var(--text-primary);">Parabéns! Você subiu de nível!</div>
+                             <div style="color: var(--gray-light); font-size: 14px; margin-bottom: 8px;">Agora você é Nível 5 - Jardineiro Avançado 🌿</div>
+                             <div style="color: var(--gray); font-size: 12px;">Há 3 dias</div>
+                         </div>
+@@ -364,7 +365,7 @@
+                     <div style="display: flex; gap: 12px;">
+                         <div style="font-size: 24px;">🌱</div>
+                         <div style="flex: 1;">
+-                            <div style="font-weight: 600; margin-bottom: 4px; color: var(--white);">Lembrete: Hora de regar!</div>
++                            <div style="font-weight: 600; margin-bottom: 4px; color: var(--text-primary);">Lembrete: Hora de regar!</div>
+                             <div style="color: var(--gray-light); font-size: 14px; margin-bottom: 8px;">Suas plantas de manjericão e alface precisam de água</div>
+                             <div style="color: var(--gray); font-size: 12px;">Há 3 dias</div>
+                         </div>
+@@ -377,7 +378,7 @@
+             </div>
+ 
+             <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--zinc-800);">
+-                <button onclick="marcarNotificacoesLidas()" class="btn" style="background: var(--zinc-900); color: var(--white); width: 100%;">
++                <button onclick="marcarNotificacoesLidas()" class="btn" style="background: var(--secondary-bg); color: var(--secondary-text); width: 100%;">
+                     Marcar todas como lidas
+                 </button>
+             </div>
+
+--- a/views/consumidor/mission.ejs
++++ b/views/consumidor/mission.ejs
+@@ -10,7 +10,8 @@
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Nossa Missão - AFASA SYSTEMS</title>
+         <!-- Carrega o CSS consolidado (main.css), que por sua vez importa base/ + components/ + o CSS específico deste perfil -->
+-<link rel="stylesheet" href="/css/principal.css">
++<script src="/js/tema.js"></script>
++    <link rel="stylesheet" href="/css/principal.css">
+ </head>
+ <body>
+         <!-- Cabeçalho da página: botão voltar (quando existe) + logo -->
+@@ -44,28 +45,28 @@
+             </div>
+ 
+             <div style="background: var(--bg-card); border-radius: 12px; padding: 24px; margin-bottom: 16px; border: 1px solid var(--zinc-800);">
+-                <h2 style="font-size: 20px; margin-bottom: 12px; color: var(--orange);">Nossos Objetivos</h2>
++                <h2 style="font-size: 20px; margin-bottom: 12px; color: var(--orange-text);">Nossos Objetivos</h2>
+                 <div style="display: flex; flex-direction: column; gap: 16px; color: var(--gray-light); line-height: 1.8;">
+                     <div>
+-                        <div style="color: white; font-weight: 600; margin-bottom: 4px;">🌍 Impacto Ambiental</div>
++                        <div style="color: var(--text-primary); font-weight: 600; margin-bottom: 4px;">🌍 Impacto Ambiental</div>
+                         <div>Reduzir o desperdício de alimentos e promover agricultura urbana sustentável</div>
+                     </div>
+                     <div>
+-                        <div style="color: white; font-weight: 600; margin-bottom: 4px;">💰 Economia Familiar</div>
++                        <div style="color: var(--text-primary); font-weight: 600; margin-bottom: 4px;">💰 Economia Familiar</div>
+                         <div>Ajudar famílias a economizar através do cultivo próprio e aproveitamento integral</div>
+                     </div>
+                     <div>
+-                        <div style="color: white; font-weight: 600; margin-bottom: 4px;">📚 Educação Acessível</div>
++                        <div style="color: var(--text-primary); font-weight: 600; margin-bottom: 4px;">📚 Educação Acessível</div>
+                         <div>Democratizar conhecimento sobre sustentabilidade e agricultura doméstica</div>
+                     </div>
+                     <div>
+-                        <div style="color: white; font-weight: 600; margin-bottom: 4px;">🤝 Comunidade Forte</div>
++                        <div style="color: var(--text-primary); font-weight: 600; margin-bottom: 4px;">🤝 Comunidade Forte</div>
+                         <div>Criar uma rede de apoio onde membros compartilham experiências e crescem juntos</div>
+                     </div>
+                 </div>
+             </div>
+ 
+-            <div style="background: linear-gradient(135deg, var(--green) 0%, var(--orange) 100%); border-radius: 12px; padding: 24px; margin-bottom: 16px; text-align: center;">
++            <div style="background: linear-gradient(135deg, var(--brand) 0%, var(--brand-hover) 100%); border-radius: 12px; padding: 24px; margin-bottom: 16px; text-align: center; color: var(--on-brand);">
+                 <h2 style="font-size: 20px; margin-bottom: 12px;">Nosso Impacto até Agora</h2>
+                 <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 20px;">
+                     <div>
+
+--- a/views/consumidor/plant-guide.ejs
++++ b/views/consumidor/plant-guide.ejs
+@@ -10,7 +10,8 @@
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Guia de Plantas - AFASA SYSTEMS</title>
+         <!-- Carrega o CSS consolidado (main.css), que por sua vez importa base/ + components/ + o CSS específico deste perfil -->
+-<link rel="stylesheet" href="/css/principal.css">
++<script src="/js/tema.js"></script>
++    <link rel="stylesheet" href="/css/principal.css">
+ </head>
+ <body>
+         <!-- Cabeçalho da página: botão voltar (quando existe) + logo -->
+@@ -45,8 +46,8 @@
+                             <div style="font-weight: 600; font-size: 18px; margin-bottom: 4px;">Tomate</div>
+                             <div class="stat-label" style="margin-bottom: 8px;">Solanum lycopersicum</div>
+                             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+-                                <span style="background: var(--orange); color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px;">Médio</span>
+-                                <span style="background: var(--green); color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px;">60-80 dias</span>
++                                <span style="background: var(--orange); color: var(--on-brand); padding: 2px 8px; border-radius: 4px; font-size: 11px;">Médio</span>
++                                <span style="background: var(--brand); color: var(--on-brand); padding: 2px 8px; border-radius: 4px; font-size: 11px;">60-80 dias</span>
+                             </div>
+                         </div>
+                         <div style="color: var(--gray);">→</div>
+@@ -61,8 +62,8 @@
+                             <div style="font-weight: 600; font-size: 18px; margin-bottom: 4px;">Alface</div>
+                             <div class="stat-label" style="margin-bottom: 8px;">Lactuca sativa</div>
+                             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+-                                <span style="background: var(--green); color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px;">Fácil</span>
+-                                <span style="background: var(--green); color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px;">40-50 dias</span>
++                                <span style="background: var(--brand); color: var(--on-brand); padding: 2px 8px; border-radius: 4px; font-size: 11px;">Fácil</span>
++                                <span style="background: var(--brand); color: var(--on-brand); padding: 2px 8px; border-radius: 4px; font-size: 11px;">40-50 dias</span>
+                             </div>
+                         </div>
+                         <div style="color: var(--gray);">→</div>
+@@ -77,8 +78,8 @@
+                             <div style="font-weight: 600; font-size: 18px; margin-bottom: 4px;">Manjericão</div>
+                             <div class="stat-label" style="margin-bottom: 8px;">Ocimum basilicum</div>
+                             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+-                                <span style="background: var(--green); color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px;">Fácil</span>
+-                                <span style="background: var(--green); color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px;">30-40 dias</span>
++                                <span style="background: var(--brand); color: var(--on-brand); padding: 2px 8px; border-radius: 4px; font-size: 11px;">Fácil</span>
++                                <span style="background: var(--brand); color: var(--on-brand); padding: 2px 8px; border-radius: 4px; font-size: 11px;">30-40 dias</span>
+                             </div>
+                         </div>
+                         <div style="color: var(--gray);">→</div>
+@@ -93,8 +94,8 @@
+                             <div style="font-weight: 600; font-size: 18px; margin-bottom: 4px;">Cebolinha</div>
+                             <div class="stat-label" style="margin-bottom: 8px;">Allium schoenoprasum</div>
+                             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+-                                <span style="background: var(--green); color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px;">Fácil</span>
+-                                <span style="background: var(--green); color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px;">60-70 dias</span>
++                                <span style="background: var(--brand); color: var(--on-brand); padding: 2px 8px; border-radius: 4px; font-size: 11px;">Fácil</span>
++                                <span style="background: var(--brand); color: var(--on-brand); padding: 2px 8px; border-radius: 4px; font-size: 11px;">60-70 dias</span>
+                             </div>
+                         </div>
+                         <div style="color: var(--gray);">→</div>
+@@ -109,8 +110,8 @@
+                             <div style="font-weight: 600; font-size: 18px; margin-bottom: 4px;">Pimentão</div>
+                             <div class="stat-label" style="margin-bottom: 8px;">Capsicum annuum</div>
+                             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+-                                <span style="background: var(--orange); color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px;">Médio</span>
+-                                <span style="background: var(--green); color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px;">70-90 dias</span>
++                                <span style="background: var(--orange); color: var(--on-brand); padding: 2px 8px; border-radius: 4px; font-size: 11px;">Médio</span>
++                                <span style="background: var(--brand); color: var(--on-brand); padding: 2px 8px; border-radius: 4px; font-size: 11px;">70-90 dias</span>
+                             </div>
+                         </div>
+                         <div style="color: var(--gray);">→</div>
+@@ -125,8 +126,8 @@
+                             <div style="font-weight: 600; font-size: 18px; margin-bottom: 4px;">Coentro</div>
+                             <div class="stat-label" style="margin-bottom: 8px;">Coriandrum sativum</div>
+                             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+-                                <span style="background: var(--green); color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px;">Fácil</span>
+-                                <span style="background: var(--green); color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px;">40-50 dias</span>
++                                <span style="background: var(--brand); color: var(--on-brand); padding: 2px 8px; border-radius: 4px; font-size: 11px;">Fácil</span>
++                                <span style="background: var(--brand); color: var(--on-brand); padding: 2px 8px; border-radius: 4px; font-size: 11px;">40-50 dias</span>
+                             </div>
+                         </div>
+                         <div style="color: var(--gray);">→</div>
+@@ -141,8 +142,8 @@
+                             <div style="font-weight: 600; font-size: 18px; margin-bottom: 4px;">Rúcula</div>
+                             <div class="stat-label" style="margin-bottom: 8px;">Eruca sativa</div>
+                             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+-                                <span style="background: var(--green); color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px;">Fácil</span>
+-                                <span style="background: var(--green); color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px;">30-40 dias</span>
++                                <span style="background: var(--brand); color: var(--on-brand); padding: 2px 8px; border-radius: 4px; font-size: 11px;">Fácil</span>
++                                <span style="background: var(--brand); color: var(--on-brand); padding: 2px 8px; border-radius: 4px; font-size: 11px;">30-40 dias</span>
+                             </div>
+                         </div>
+                         <div style="color: var(--gray);">→</div>
+@@ -157,8 +158,8 @@
+                             <div style="font-weight: 600; font-size: 18px; margin-bottom: 4px;">Hortelã</div>
+                             <div class="stat-label" style="margin-bottom: 8px;">Mentha</div>
+                             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+-                                <span style="background: var(--green); color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px;">Fácil</span>
+-                                <span style="background: var(--green); color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px;">60-90 dias</span>
++                                <span style="background: var(--brand); color: var(--on-brand); padding: 2px 8px; border-radius: 4px; font-size: 11px;">Fácil</span>
++                                <span style="background: var(--brand); color: var(--on-brand); padding: 2px 8px; border-radius: 4px; font-size: 11px;">60-90 dias</span>
+                             </div>
+                         </div>
+                         <div style="color: var(--gray);">→</div>
+@@ -344,17 +345,17 @@
+                 </div>
+ 
+                 <div style="margin-bottom: 16px;">
+-                    <h3 style="font-size: 16px; margin-bottom: 8px; color: var(--orange);">☀️ Luz</h3>
++                    <h3 style="font-size: 16px; margin-bottom: 8px; color: var(--orange-text);">☀️ Luz</h3>
+                     <p style="color: var(--gray-light);">${plant.light}</p>
+                 </div>
+ 
+                 <div style="margin-bottom: 16px;">
+-                    <h3 style="font-size: 16px; margin-bottom: 8px; color: var(--orange);">💧 Água</h3>
++                    <h3 style="font-size: 16px; margin-bottom: 8px; color: var(--orange-text);">💧 Água</h3>
+                     <p style="color: var(--gray-light);">${plant.water}</p>
+                 </div>
+ 
+                 <div style="margin-bottom: 16px;">
+-                    <h3 style="font-size: 16px; margin-bottom: 8px; color: var(--orange);">🌱 Solo</h3>
++                    <h3 style="font-size: 16px; margin-bottom: 8px; color: var(--orange-text);">🌱 Solo</h3>
+                     <p style="color: var(--gray-light);">${plant.soil}</p>
+                 </div>
+ 
+@@ -363,7 +364,7 @@
+                     <p style="color: var(--gray-light);">${plant.tips}</p>
+                 </div>
+ 
+-                <div style="background: linear-gradient(135deg, var(--green) 0%, var(--green-hover) 100%); border-radius: 8px; padding: 16px;">
++                <div style="background: linear-gradient(135deg, var(--brand) 0%, var(--brand-hover) 100%); border-radius: 8px; padding: 16px; color: var(--on-brand);">
+                     <h3 style="font-size: 16px; margin-bottom: 8px;">🎯 Benefícios</h3>
+                     <p style="opacity: 0.9;">${plant.benefits}</p>
+                 </div>
+
+--- a/views/consumidor/profile.ejs
++++ b/views/consumidor/profile.ejs
+@@ -11,6 +11,7 @@
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Perfil - AFASA SYSTEMS</title>
+     <!-- Carrega o CSS consolidado (main.css), que por sua vez importa base/ + components/ + o CSS específico deste perfil -->
++    <script src="/js/tema.js"></script>
+     <link rel="stylesheet" href="/css/principal.css">
+ </head>
+ 
+@@ -118,8 +119,10 @@
+                 aria-labelledby="aba-configuracoes" hidden>
+                 <p class="meu-espaco-ajuda">Altere seu nome, e-mail ou foto. As alterações serão salvas na sua conta.</p>
+             <h2 style="font-size: 20px; margin: 32px 0 16px;">⚙️ Configurações</h2>
++            <button type="button" id="alternar-tema" class="btn-secundario"
++                aria-pressed="true" title="Ativar modo claro">Modo escuro: ativado</button>
+             <div class="course-grid">
+-                <div class="stat-card" style="text-align: left; padding: 16px; cursor: pointer;">
++                <div class="stat-card editar-perfil-acao" style="text-align: left; padding: 16px; cursor: pointer;">
+                     <div style="display: flex; align-items: center; justify-content: space-between;">
+                         <div>
+                             <div style="font-weight: 600; margin-bottom: 4px;">✏️ Editar Perfil</div>
+@@ -161,10 +164,10 @@
+                 </div>
+                 </div>
+             </section>
+-            <a href="../profissional/profissional-dashboard.html" id="atalho-painel" class="btn btn-primary"
++            <a href="../profissional/profissional-dashboard.html" id="atalho-painel" class="btn"
+                 style="display: none; margin-top: 24px;">⬅️ Voltar ao Painel Profissional</a>
+             <a href="../login.html" onclick="handleLogout(); return false;" class="btn"
+-                style="background: var(--zinc-900); color: var(--white); margin-top: 24px; text-decoration: none; display: block; text-align: center;">🚪
++                style="background: var(--secondary-bg); color: var(--secondary-text); margin-top: 24px; text-decoration: none; display: block; text-align: center;">🚪
+                 Sair da Conta</a>
+         </div>
+     </div>
+
+--- a/views/curador/curador-dashboard.ejs
++++ b/views/curador/curador-dashboard.ejs
+@@ -10,7 +10,8 @@
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Painel do Curador - AFASA SYSTEMS</title>
+         <!-- Carrega o CSS consolidado (main.css), que por sua vez importa base/ + components/ + o CSS específico deste perfil -->
+-<link rel="stylesheet" href="/css/principal.css">
++<script src="/js/tema.js"></script>
++    <link rel="stylesheet" href="/css/principal.css">
+ </head>
+ <body>
+     <!-- Header -->
+@@ -317,7 +318,7 @@
+                     </div>
+                     <p class="compact-date">Há 4 dias</p>
+                     <div class="alert-box error" style="margin-top: 8px;">
+-                        <p style="margin: 0; font-size: 12px; color: #EF4444;">
++                        <p style="margin: 0; font-size: 12px; color: var(--danger);">
+                             <strong>Motivo:</strong> Informações imprecisas sobre toxicidade. Necessita consulta com veterinário.
+                         </p>
+                     </div>
+
+--- a/views/index.ejs
++++ b/views/index.ejs
+@@ -11,12 +11,13 @@
+     <meta http-equiv="refresh" content="0; url=login.html">
+     <title>AFASA SYSTEMS - Redirecionando...</title>
+         <!-- Carrega o CSS consolidado (main.css), que por sua vez importa base/ + components/ + o CSS específico deste perfil -->
+-<link rel="stylesheet" href="/css/principal.css">
++<script src="/js/tema.js"></script>
++    <link rel="stylesheet" href="/css/principal.css">
+ </head>
+ <body>
+     <div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px;">
+         <div>
+-            <div style="width: 100px; height: 100px; background: linear-gradient(135deg, #2ECC71 0%, #FF8C00 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 48px; font-weight: 700; margin: 0 auto 24px;">AF</div>
++            <div style="width: 100px; height: 100px; background: linear-gradient(135deg, var(--brand) 0%, var(--orange) 100%); color: var(--on-brand); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 48px; font-weight: 700; margin: 0 auto 24px;">AF</div>
+             <h1 style="font-size: 32px; margin-bottom: 16px;">AFASA SYSTEMS</h1>
+             <p style="color: var(--gray-light); margin-bottom: 24px;">Redirecionando para o login...</p>
+             <div class="spinner"></div>
+
+--- a/views/login.ejs
++++ b/views/login.ejs
+@@ -10,6 +10,7 @@
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Login - AFASA SYSTEMS</title>
+     <!-- Carrega o CSS consolidado da aplicação -->
++    <script src="/js/tema.js"></script>
+     <link rel="stylesheet" href="/css/principal.css">
+ </head>
+ <body>
+@@ -98,7 +99,7 @@
+             <form id="forgot-password-form" onsubmit="handleForgotPassword(event)">
+                 <div class="form-group" style="margin-bottom: 16px;">
+                     <label for="forgot-email" style="display: block; margin-bottom: 6px; font-size: 14px;">E-mail</label>
+-                    <input type="email" id="forgot-email" placeholder="seu@email.com" required style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ccc; box-sizing: border-box;">
++                    <input type="email" id="forgot-email" placeholder="seu@email.com" required style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--zinc-800); box-sizing: border-box;">
+                 </div>
+ 
+                 <button type="submit" class="btn btn-primary" style="width: 100%;">ENVIAR LINK</button>
+
+--- a/views/profissional/criar-curso.ejs
++++ b/views/profissional/criar-curso.ejs
+@@ -8,6 +8,7 @@
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Criar Curso - AFASA SYSTEMS</title>
++    <script src="/js/tema.js"></script>
+     <link rel="stylesheet" href="/css/principal.css">
+ </head>
+ 
+@@ -57,7 +58,7 @@
+ 
+                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px;">
+                     <a href="profissional-dashboard.html" class="btn"
+-                        style="background: var(--zinc-900); color: var(--white); text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center;">CANCELAR</a>
++                        style="background: var(--secondary-bg); color: var(--secondary-text); text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center;">CANCELAR</a>
+                     <button type="submit" id="btn-criar-curso" class="btn btn-primary">✅ CRIAR CURSO</button>
+                 </div>
+             </form>
+
+--- a/views/profissional/criar-receita.ejs
++++ b/views/profissional/criar-receita.ejs
+@@ -8,6 +8,7 @@
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Criar Receita - AFASA SYSTEMS</title>
++    <script src="/js/tema.js"></script>
+     <link rel="stylesheet" href="/css/principal.css">
+ </head>
+ 
+@@ -39,7 +40,7 @@
+ 
+                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px;">
+                     <a href="profissional-dashboard.html" class="btn"
+-                        style="background: var(--zinc-900); color: var(--white); text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center;">CANCELAR</a>
++                        style="background: var(--secondary-bg); color: var(--secondary-text); text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center;">CANCELAR</a>
+                     <button type="submit" id="btn-publicar-receita" class="btn btn-primary">📤 PUBLICAR</button>
+                 </div>
+             </form>
+
+--- a/views/profissional/materiais-curso.ejs
++++ b/views/profissional/materiais-curso.ejs
+@@ -6,6 +6,7 @@
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Materiais do Curso - AFASA SYSTEMS</title>
++    <script src="/js/tema.js"></script>
+     <link rel="stylesheet" href="/css/principal.css">
+ </head>
+ 
+@@ -38,7 +39,7 @@
+                 Adicione vídeos, PDFs e links aos seus cursos
+             </p>
+ 
+-            <p id="mat-aviso" style="color: var(--orange); margin-bottom: 16px;"></p>
++            <p id="mat-aviso" style="color: var(--orange-text); margin-bottom: 16px;"></p>
+ 
+             <form id="form-material" onsubmit="salvarMaterial(event)">
+ 
+
+--- a/views/profissional/profissional-dashboard.ejs
++++ b/views/profissional/profissional-dashboard.ejs
+@@ -11,6 +11,7 @@
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Painel Profissional - AFASA SYSTEMS</title>
+     <!-- Carrega o CSS consolidado (main.css), que por sua vez importa base/ + components/ + o CSS específico deste perfil -->
++    <script src="/js/tema.js"></script>
+     <link rel="stylesheet" href="/css/principal.css">
+ </head>
+ 
+@@ -95,7 +96,7 @@
+                     <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                 </svg>
+                 <div>
+-                    <h4 class="alert-title" style="color: var(--white);">Como funciona a monetização?</h4>
++                    <h4 class="alert-title" style="color: var(--text-primary);">Como funciona a monetização?</h4>
+                     <p style="font-size: 12px; color: var(--gray-light); margin: 0;">
+                         Você recebe <strong style="color: var(--green);">R$ 0,10</strong> por visualização após
+                         aprovação do curador.
+@@ -121,7 +122,7 @@
+                             <div>
+                                 <h4 class="content-title" style="margin-bottom: 4px;">Horta Orgânica em Casa</h4>
+                                 <span
+-                                    style="font-size: 12px; padding: 2px 8px; border-radius: 999px; background-color: rgba(59, 130, 246, 0.2); color: #3B82F6;">📚
++                                    style="font-size: 12px; padding: 2px 8px; border-radius: 999px; background-color: var(--info-bg); color: var(--info);">📚
+                                     Curso</span>
+                             </div>
+                             <span class="status-badge approved">
+@@ -158,7 +159,7 @@
+                             <div>
+                                 <h4 class="content-title" style="margin-bottom: 4px;">Pesto Caseiro de Manjericão</h4>
+                                 <span
+-                                    style="font-size: 12px; padding: 2px 8px; border-radius: 999px; background-color: rgba(255, 140, 0, 0.2); color: var(--orange);">🍳
++                                    style="font-size: 12px; padding: 2px 8px; border-radius: 999px; background-color: var(--orange-soft); color: var(--orange-text);">🍳
+                                     Receita</span>
+                             </div>
+                             <span class="status-badge approved">
+@@ -195,7 +196,7 @@
+                             <div>
+                                 <h4 class="content-title" style="margin-bottom: 4px;">Compostagem para Iniciantes</h4>
+                                 <span
+-                                    style="font-size: 12px; padding: 2px 8px; border-radius: 999px; background-color: rgba(59, 130, 246, 0.2); color: #3B82F6;">📚
++                                    style="font-size: 12px; padding: 2px 8px; border-radius: 999px; background-color: var(--info-bg); color: var(--info);">📚
+                                     Curso</span>
+                             </div>
+                             <span class="status-badge pending">
+@@ -230,7 +231,7 @@
+                             <div>
+                                 <h4 class="content-title" style="margin-bottom: 4px;">Salada Verde Especial</h4>
+                                 <span
+-                                    style="font-size: 12px; padding: 2px 8px; border-radius: 999px; background-color: rgba(255, 140, 0, 0.2); color: var(--orange);">🍳
++                                    style="font-size: 12px; padding: 2px 8px; border-radius: 999px; background-color: var(--orange-soft); color: var(--orange-text);">🍳
+                                     Receita</span>
+                             </div>
+                             <span class="status-badge rejected">
+@@ -243,12 +244,12 @@
+                         </div>
+                         <p style="font-size: 12px; color: var(--gray); margin-bottom: 8px;">Enviado há 4 dias</p>
+                         <div class="alert-box error">
+-                            <p style="margin: 0; font-size: 12px; color: #EF4444;">
++                            <p style="margin: 0; font-size: 12px; color: var(--danger);">
+                                 <strong>Motivo da rejeição:</strong><br>
+                                 Faltam fotos dos passos 3 e 5. Por favor, adicione imagens claras.
+                             </p>
+                             <button class="btn"
+-                                style="margin-top: 8px; padding: 8px 16px; background-color: var(--green); color: var(--white); font-size: 12px;">
++                                style="margin-top: 8px; padding: 8px 16px; background-color: var(--secondary-bg); color: var(--secondary-text); font-size: 12px;">
+                                 → Editar e reenviar
+                             </button>
+                         </div>
+
+--- a/views/signup.ejs
++++ b/views/signup.ejs
+@@ -11,6 +11,7 @@
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Criar Conta - AFASA SYSTEMS</title>
+     <!-- Carrega o CSS consolidado (main.css), que por sua vez importa base/ + components/ + o CSS específico deste perfil -->
++    <script src="/js/tema.js"></script>
+     <link rel="stylesheet" href="/css/principal.css">
+ </head>
+ 
+
+--- /dev/null
++++ b/public/js/tema.js
+@@ -0,0 +1,57 @@
++/* Tema visual independente de login, API e banco de dados.
++   Carregado no <head>, antes do CSS, para aplicar a preferencia antes da pintura. */
++(() => {
++    const chave = 'afasa-tema';
++    const raiz = document.documentElement;
++
++    function lerPreferencia() {
++        try {
++            return localStorage.getItem(chave) === 'claro' ? 'claro' : 'escuro';
++        } catch {
++            // A pagina continua funcionando se o navegador bloquear o armazenamento.
++            return 'escuro';
++        }
++    }
++
++    function atualizarBotao() {
++        const botao = document.getElementById('alternar-tema');
++        if (!botao) return;
++        const escuro = raiz.dataset.tema === 'escuro';
++        botao.setAttribute('aria-pressed', String(escuro));
++        botao.textContent = escuro ? 'Modo escuro: ativado' : 'Modo escuro: desativado';
++        botao.title = escuro ? 'Ativar modo claro' : 'Ativar modo escuro';
++    }
++
++    function aplicarTema(tema) {
++        raiz.dataset.tema = tema === 'claro' ? 'claro' : 'escuro';
++        atualizarBotao();
++    }
++
++    aplicarTema(lerPreferencia());
++
++    function iniciarBotao() {
++        const botao = document.getElementById('alternar-tema');
++        if (!botao) return;
++        atualizarBotao();
++        botao.addEventListener('click', () => {
++            const tema = raiz.dataset.tema === 'escuro' ? 'claro' : 'escuro';
++            aplicarTema(tema);
++            try {
++                localStorage.setItem(chave, tema);
++            } catch {
++                // Sem armazenamento, a alternancia ainda funciona na pagina atual.
++            }
++        });
++    }
++
++    if (document.readyState === 'loading') {
++        document.addEventListener('DOMContentLoaded', iniciarBotao, { once: true });
++    } else {
++        iniciarBotao();
++    }
++
++    // Mantem abas abertas na mesma origem de acordo com a preferencia escolhida.
++    window.addEventListener('storage', evento => {
++        if (evento.key === chave || evento.key === null) aplicarTema(lerPreferencia());
++    });
++})();
+

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!--
+    [AFASA SYSTEMS] index.html
+    Perfil: Auth (compartilhada)
+    O que esta página faz: Tela de redirecionamento automático: manda o usuário direto para /consumidor/home.html. Não tem UI própria de fato, é só uma "porta de entrada".
+-->
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="refresh" content="0; url=/consumidor/home.html">
+    <title>AFASA SYSTEMS - Redirecionando...</title>
+    <script src="/js/tema.js"></script>
+    <link rel="stylesheet" href="/css/principal.css">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <script defer src="/js/pwa.js"></script>
+</head>
+
+<body>
+    <div
+        style="min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px;">
+        <div>
+            <div
+                style="width: 100px; height: 100px; background: linear-gradient(135deg, var(--brand) 0%, var(--orange) 100%); color: var(--on-brand); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 48px; font-weight: 700; margin: 0 auto 24px;">
+                AF</div>
+            <h1 style="font-size: 32px; margin-bottom: 16px;">AFASA SYSTEMS</h1>
+            <p style="color: var(--gray-light); margin-bottom: 24px;">Abrindo a página inicial...</p>
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <script>
+        setTimeout(() => {
+            window.location.href = '/consumidor/home.html';
+        }, 1000);
+    </script>
+</body>
+
+</html>

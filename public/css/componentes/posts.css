@@ -1,0 +1,53 @@
+.post-fotos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 12px 0
+}
+
+.post-fotos img {
+    width: 100%;
+    max-width: 300px;
+    max-height: 320px;
+    object-fit: contain;
+    border-radius: 8px
+}
+
+.post-fotos label {
+    display: flex;
+    flex-direction: column;
+    max-width: 200px
+}
+
+.post-fotos input[type=checkbox] {
+    width: auto
+}
+
+.post-opcoes-fotos label {
+    display: block;
+    margin: 12px 0
+}
+
+.post-titulo {
+    font-size: 1.25rem;
+    margin: 12px 0 8px;
+    color: var(--text-primary)
+}
+
+.post-categoria {
+    color: var(--green);
+    margin: 8px 0
+}
+
+.post-card:focus {
+    outline: 2px solid var(--green);
+    outline-offset: 3px
+}
+
+.post-card {
+    scroll-margin-top: 100px
+}
+
+#fotos-erro {
+    color: var(--orange)
+}
