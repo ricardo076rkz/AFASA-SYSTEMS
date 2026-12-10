@@ -1,20 +1,58 @@
-# AFASA SYSTEMS — atualização A–E
+## Olá seja bem-vindo ao nosso projeto👋
 
-Versão baseada integralmente na pasta atual fornecida pelo responsável. Mantém monolito MVC, Node/Express/EJS, Sequelize/PostgreSQL, CORS, URLs `.html`, temas e CSS por página/componente.
+- 🔭 Desenvolvendo com html, css, Js, Json, Node e Sql
+- 🤔 Criando projeto de rumo alimentar
+- 💬 Projeto em andamento da Faculdade Nova Roma Caruaru
+- 👥 Participantes  Ricardo, Rafael, Marcos, Jõao e Leticia
 
-Leia [GUIA_ATUALIZACAO_A_E.md](GUIA_ATUALIZACAO_A_E.md) para instalar, aplicar somente a migração incremental necessária, verificar os fluxos e repetir os testes.
+## Tecnologias ultilizadas
+- 👨‍💻 Html, Css, Node.JS, Json, PostegreSql
+- 💻 Web Front-end: Html, Css
+- 💻 Web Back-end: JS, Sql
+- 📝 Jira, Miro, Gemini, Claude, ChatGpt, Github, Git
+- 🐘 PostgreSQL
+  
 
-```powershell
-npm ci
-# Configure seu .env privado antes dos comandos seguintes.
-npm run db:info
-npm run db:migrate -- --aplicar --banco=NOME_EXATO_DO_BANCO --versao=006
-npm test
-npm start
-```
+## Funcionalidades
+- Aba Bem-vindo tendo, Consumidor Profissional e curador
+- Aba de criar conta funcional
+- Aba de Já tenho conta
+- Sair da conta
 
-A 006 pressupõe as alterações 000–005 presentes e acrescenta apenas `post.titulo` opcional (até 30 caracteres). Valide primeiro em uma cópia. Não recrie tabelas nem reaplique seeds/scripts históricos. O servidor não migra automaticamente.
+## Perfil Consumidor
+- Barra inferior: " Home, Cursos, Comunidades, Informações, Perfil "
+- Home: mostrando lupa de pesquisa, Ferramentas, Central de Ajuda, Notificações
+- Curso: mostrando etapas do curso que está fazendo e vídeos, indicando avaliação, alubos e taxa de conclusão
+- Comunidade: pessoas postando sobre hortas e receitas para fazer, tendo a opção de postar sua própia receita
+- Informações: uma breve descrição da fábrica com missão e valores
+- Perfil: Mostra informações do usuário e configurações
 
-Esta versão implementa seletor compacto de login, busca real e categorias de postagem, notificações por conta e preferência persistente, fotos em posts e Privacidade com alteração de senha. Cada abertura de aula conta, inclusive repetida, com um aviso ao ultrapassar 10.
+## Perfil Curador
+- Pendentes e Revisados
+- Aprovação de receita
+- Regeitar receita
+- Visualização de " Aprovados hoje, Com problemas, Taxa de Aprovação, Aguardando Revisão "
 
-Relatório: [docs/ATUALIZACAO-A-E.md](docs/ATUALIZACAO-A-E.md). Arquivos: [docs/ARQUIVOS-A-E.md](docs/ARQUIVOS-A-E.md). Resultados desta execução: `docs/evidencias/escopo-a-e/`. Documentação anterior permanece como histórico.
+ ## Perfil Profissional
+ - Criar curso e Criar receita " Em andamento para ser funcional "
+ - Aba ganhos mostrando: valor recebido, conteúdos ativos, itens em revisão e visualizações
+
+## Protótipo
+ - Siga esse link para o nosso protótipo
+ - Plataforma que usamos para hospedar o site (RENDER)
+ - [Clique aqui para ver o protótipo rodando]([https://afasa-systems.vercel.app/signup.html](https://ricardo076rkz.github.io/AFASA-SYSTEMS/login.html))
+
+
+🌱 Trilhas de Aprendizado Segmentadas
+
+Módulo Iniciante: Conteúdo introdutório para quem está montando a primeira horta ou plantação doméstica.
+
+Módulo Fazendeiro: Técnicas avançadas de manejo, escala de produção e gestão de campo.
+
+🎥 Videoteca Educativa: Tutoriais detalhados em vídeo cobrindo desde a escolha da semente até a colheita, garantindo que o conhecimento seja visual e prático
+
+🧪 Guia Especializado de Adubação: Instruções específicas sobre como preparar o solo, criar adubos orgânicos e aplicar fertilizantes de forma eficiente para cada tipo de fruta.
+
+📚 Catálogo de Culturas: Um banco de dados completo com as particularidades de cada planta (clima ideal, tempo de rega e pragas comuns).
+
+🌍 Impacto Social: Foco na acessibilidade da informação para diferentes povos, promovendo a soberania alimentar e o sustento local.
