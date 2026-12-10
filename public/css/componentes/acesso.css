@@ -1,0 +1,72 @@
+.acesso-dialog {
+    margin: auto;
+    width: min(92vw, 420px);
+    padding: 28px;
+    border: 1px solid var(--zinc-800);
+    border-radius: 16px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+}
+
+.acesso-dialog::backdrop {
+    background: rgb(0 0 0 / 65%);
+}
+
+.acesso-dialog p {
+    margin: 20px 0;
+    line-height: 1.6;
+}
+
+.acesso-dialog .close-btn {
+    float: right;
+}
+
+.areas-conta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 16px 0;
+}
+
+.areas-conta a {
+    color: var(--orange-text);
+    text-decoration: underline;
+}
+
+.dashboard-header-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 16px;
+}
+
+.dashboard-header-content>.dashboard-logo-section {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.dashboard-header-content>.areas-conta {
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: center;
+}
+
+.dashboard-header-content>.acao-sair {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+}
+
+@media (max-width: 700px) {
+    .dashboard-header-content {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .dashboard-header-content>.acao-sair {
+        grid-column: 2;
+    }
+
+    .dashboard-header-content>.areas-conta {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+}

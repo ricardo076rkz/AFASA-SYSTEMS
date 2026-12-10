@@ -1,0 +1,79 @@
+.home-busca {
+    padding: 20px;
+    max-width: 1100px;
+    margin: auto
+}
+
+.home-busca label {
+    display: block;
+    margin: 8px 0
+}
+
+.busca-linha {
+    display: flex;
+    gap: 8px
+}
+
+.busca-linha input {
+    min-width: 0;
+    flex: 1
+}
+
+.home-busca select {
+    width: 100%;
+    padding: 12px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--zinc-800);
+    border-radius: 8px
+}
+
+.busca-sugestoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0
+}
+
+.busca-ajuda {
+    font-size: 14px;
+    color: var(--gray-light)
+}
+
+.notificacao-card {
+    padding: 16px;
+    border-left: 3px solid var(--green);
+    background: var(--bg-dark);
+    border-radius: 8px;
+    margin-bottom: 12px
+}
+
+.notificacao-abrir {
+    display: block;
+    text-align: left;
+    background: transparent;
+    border: 0;
+    font: inherit;
+    color: var(--text-primary);
+    cursor: pointer
+}
+
+.notificacoes-contador {
+    position: absolute;
+    top: 0;
+    right: 0;
+    min-width: 18px;
+    padding: 1px 3px;
+    background: var(--orange);
+    color: white;
+    border-radius: 12px;
+    font-size: 12px
+}
+
+.notificacoes-contador[hidden] {
+    display: none
+}
+
+.course-card:focus-visible {
+    outline: 2px solid var(--green)
+}

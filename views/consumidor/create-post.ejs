@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!--
+    [AFASA SYSTEMS] consumidor/create-post.html
+    Perfil: Consumidor
+    O que esta página faz: Formulário para o Consumidor criar um novo post na comunidade.
+-->
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar Post - AFASA SYSTEMS</title>
+    <script src="/js/tema.js"></script>
+    <link rel="stylesheet" href="/css/principal.css">
+    <link rel="stylesheet" href="/css/componentes/posts.css?v=005">
+    <link rel="stylesheet" href="/css/componentes/acesso.css?v=004">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <script defer src="/js/pwa.js"></script>
+</head>
+
+<body>
+    <div class="header">
+        <div class="header-content container">
+            <a href="home.html" class="back-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                </svg>
+                Voltar
+            </a>
+            <a href="home.html" class="header-logo">
+                <img class="logo" src="/imagens/logo.png" alt="Logo">
+            </a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div style="padding: 24px 20px 100px;">
+            <h1 style="font-size: 28px; margin-bottom: 8px;">➕ Criar Post</h1>
+            <p style="color: var(--gray-light); margin-bottom: 32px;">Compartilhe sua conquista com a comunidade</p>
+
+            <form onsubmit="createPost(event)">
+                <div class="form-group">
+                    <label for="post-titulo">Título (opcional, até 30 caracteres)</label>
+                    <input id="post-titulo" type="text" maxlength="30" placeholder="Um título para o post"
+                        aria-describedby="post-titulo-ajuda">
+                    <p id="post-titulo-ajuda">Será exibido como título no topo da publicação.</p>
+                </div>
+                <div class="form-group">
+                    <label for="post-descricao">Descrição</label>
+                    <textarea id="post-descricao" placeholder="Conte sobre sua conquista..." rows="4"
+                        required></textarea>
+                </div>
+                <div class="form-group"><label for="post-fotos">Fotos (opcional)</label><input type="file"
+                        id="post-fotos" accept="image/jpeg,image/png,image/webp" multiple
+                        aria-describedby="limites-fotos">
+                    <p id="limites-fotos">Até 4 fotos JPG, PNG ou WebP, de até 2 MB cada.</p>
+                    <div id="fotos-previa" class="post-fotos"></div>
+                    <p id="fotos-erro" role="alert"></p>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px;">
+                    <a href="community.html" class="btn"
+                        style="background: var(--secondary-bg); color: var(--secondary-text);">CANCELAR</a>
+                    <button type="submit" class="btn btn-primary">📤 PUBLICAR</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/cliente-http.js"></script>
+    <script src="/js/posts-fotos.js?v=006"></script>
+    <script src="/js/roteiro.js?v=006"></script>
+    <script src="/js/acesso.js?v=004"></script>
+</body>
+
+</html>

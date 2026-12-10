@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!--
+    [AFASA SYSTEMS] login.html
+    Perfil: Auth (compartilhada)
+    O que esta página faz: Tela de login com seletor de tipo de conta (Consumidor / Profissional / Curador).
+-->
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - AFASA SYSTEMS</title>
+    <!-- Carrega o CSS consolidado da aplicação -->
+    <script src="/js/tema.js"></script>
+    <link rel="stylesheet" href="/css/principal.css">
+    <link rel="stylesheet" href="/css/paginas/login.css?v=005">
+    <link rel="stylesheet" href="/css/componentes/acesso.css?v=004">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <script defer src="/js/pwa.js"></script>
+</head>
+
+<body>
+    <div
+        style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 24px;">
+        <div style="width: 100%; max-width: 400px;">
+            <div class="logo-container">
+                <div class="logo-box">
+                    <img class="logo-img" src="/imagens/logo.png" alt="AFASA SYSTEMS Logo"
+                        style="width: 100%; height: 100%; object-fit: contain; border-radius: 12px;">
+                </div>
+                <div class="brand-name">AFASA SYSTEMS</div>
+            </div>
+
+            <div style="text-align: center; margin: 32px 0;">
+                <h2 style="font-size: 32px; margin-bottom: 8px;">Bem-vindo</h2>
+                <p style="color: var(--gray-light); font-size: 16px;">
+                    Selecione seu perfil e entre na plataforma
+                </p>
+            </div>
+
+            <div class="profile-selector-container">
+                <label for="tipo-conta">Tipo de conta</label>
+                <select id="tipo-conta" name="tipoConta" aria-describedby="profile-description"
+                    onchange="selectProfile(this.value)">
+                    <option value="consumer">Consumidor</option>
+                    <option value="professional">Profissional</option>
+                    <option value="curator">Curador</option>
+                </select>
+                <p id="profile-description" class="profile-description">Acesse cursos e aprenda</p>
+            </div>
+
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="login-email">E-mail</label>
+                    <input type="email" id="login-email" placeholder="seu@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">Senha</label>
+                    <input type="password" id="login-password" placeholder="••••••••" required>
+                    <button type="button" class="password-toggle"
+                        onclick="togglePassword('login-password')">👁️</button>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="margin-top: 24px;">ENTRAR</button>
+
+                <div style="text-align: center; margin-top: 20px;">
+                    <a href="signup.html" class="link-btn">Criar Conta</a>
+                </div>
+            </form>
+
+            <p style="text-align:center;margin-top:20px"><a href="/consumidor/home.html" class="link-btn">Continuar como
+                    visitante</a></p>
+            <div style="text-align: center; margin-top: 16px;">
+                <a href="javascript:void(0)" onclick="openForgotModal()" class="link-btn">Esqueci minha senha</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="forgot-modal" class="modal-overlay" onclick="closeForgotModalOnOverlay(event)">
+        <div class="modal-content">
+            <button type="button" class="modal-close" onclick="closeForgotModal()">&times;</button>
+
+            <h3 style="font-size: 22px; margin-bottom: 8px;">Recuperar Senha</h3>
+            <p style="color: var(--gray-light, #666); font-size: 14px; margin-bottom: 20px;">
+                Digite o seu e-mail para receber o link de redefinição de senha.
+            </p>
+
+            <form id="forgot-password-form" onsubmit="handleForgotPassword(event)">
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label for="forgot-email"
+                        style="display: block; margin-bottom: 6px; font-size: 14px;">E-mail</label>
+                    <input type="email" id="forgot-email" placeholder="seu@email.com" required
+                        style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--zinc-800); box-sizing: border-box;">
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">ENVIAR LINK</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts da aplicação -->
+    <script src="/js/cliente-http.js"></script>
+    <script src="/js/roteiro.js?v=005"></script>
+    <script src="/js/acesso.js?v=004"></script>
+</body>
+
+</html>

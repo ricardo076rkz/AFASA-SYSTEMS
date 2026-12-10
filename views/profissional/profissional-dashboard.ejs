@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<!--
+    [AFASA SYSTEMS] profissional/profissional-dashboard.html
+    Perfil: Profissional
+    O que esta página faz: Painel do Profissional: conteúdos publicados, métricas de monetização e gráfico de ganhos.
+-->
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Profissional - AFASA SYSTEMS</title>
+    <script src="/js/tema.js"></script>
+    <link rel="stylesheet" href="/css/principal.css">
+    <link rel="stylesheet" href="/css/componentes/acesso.css?v=004">
+    <link rel="stylesheet" href="/css/componentes/revisao.css?v=004">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <script defer src="/js/pwa.js"></script>
+</head>
+
+<body>
+    <div class="dashboard-header">
+        <div class="dashboard-header-content">
+            <div class="dashboard-logo-section">
+                <img src="/imagens/logo.png" alt="AFASA SYSTEMS"
+                    style="width: 40px; height: 40px; border-radius: 8px; object-fit: contain;">
+                <div class="dashboard-title-group">
+                    <h1>Painel Profissional</h1>
+                    <p>Crie e monetize conteúdo</p>
+                </div>
+            </div>
+            <div class="acao-sair" style="display: flex; align-items: center; gap: 16px;">
+                <button class="logout-btn" onclick="handleLogout()">Sair</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="tabs-container">
+        <div class="tabs" id="professional-tabs">
+            <button class="tab-btn active-green" data-tab="content" data-color="green"
+                onclick="switchTab('content', 'professional-tabs')">
+                Meu Conteúdo
+            </button>
+            <button class="tab-btn" data-tab="earnings" data-color="green"
+                onclick="switchTab('earnings', 'professional-tabs')">
+                Ganhos
+            </button>
+        </div>
+    </div>
+
+    <div class="content-section" data-tab-content="content">
+        <div class="create-actions">
+            <a href="criar-curso.html" class="create-action-card">
+                <div class="create-icon-circle green">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                        <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                    </svg>
+                </div>
+                <p class="create-action-title">Criar Curso</p>
+                <p class="create-action-subtitle">Vídeo-aulas educativas</p>
+            </a>
+            <a href="materiais-curso.html" class="create-action-card">
+                <div class="create-icon-circle green">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48">
+                        </path>
+                    </svg>
+                </div>
+                <p class="create-action-title">Materiais</p>
+                <p class="create-action-subtitle">Vídeo, PDF e links</p>
+            </a>
+            <a href="criar-receita.html" class="create-action-card orange">
+                <div class="create-icon-circle orange">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z">
+                        </path>
+                        <line x1="6" y1="17" x2="18" y2="17"></line>
+                    </svg>
+                </div>
+                <p class="create-action-title">Criar Receita</p>
+                <p class="create-action-subtitle">Receitas da horta</p>
+            </a>
+        </div>
+
+        <div class="alert-box info">
+            <div class="alert-content">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    style="color: var(--green);">
+                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+                <div>
+                    <h4 class="alert-title" style="color: var(--text-primary);">Como funciona a monetização?</h4>
+                    <p style="font-size: 12px; color: var(--gray-light); margin: 0;">
+                        Você recebe <strong style="color: var(--green);">R$ 0,10</strong> por visualização após
+                        aprovação do curador.
+                        Conteúdo de qualidade = mais visualizações = mais receitas! 🚀
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="section-title">Meus Conteúdos</h3>
+        <p>Gerencie seus cursos e aulas, aprovados ou em análise. Materiais adicionados a conteúdos já aprovados ficam
+            disponíveis imediatamente.</p>
+        <div id="meu-conteudo-real" class="course-grid" aria-live="polite">Carregando seus cursos…</div>
+    </div>
+
+    <div class="content-section" data-tab-content="earnings" style="display: none;">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-card-content">
+                    <svg class="stat-icon green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="1" x2="12" y2="23"></line>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                    <div>
+                        <div class="stat-value">R$ 1.2K</div>
+                        <div class="stat-label">Receita Total</div>
+                    </div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-content">
+                    <svg class="stat-icon orange" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <div>
+                        <div class="stat-value">8.4K</div>
+                        <div class="stat-label">Visualizações</div>
+                    </div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-content">
+                    <svg class="stat-icon blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    <div>
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Conteúdos Ativos</div>
+                    </div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-content">
+                    <svg class="stat-icon yellow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <div>
+                        <div class="stat-value">2</div>
+                        <div class="stat-label">Em Revisão</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="payment-card">
+            <div class="payment-header">
+                <h3>Próximo Pagamento</h3>
+                <span class="payment-date">Liberado dia 5 de cada mês</span>
+            </div>
+            <div class="payment-amount">R$ 1.247,30</div>
+            <p class="payment-description">Baseado em 12.473 visualizações aprovadas</p>
+        </div>
+
+        <div class="chart-container">
+            <h3>Evolução de Ganhos (30 dias)</h3>
+            <div class="chart">
+                <div class="chart-bar-wrapper">
+                    <div class="chart-bar" style="height: 37%;"></div>
+                    <span class="chart-label">S1</span>
+                </div>
+                <div class="chart-bar-wrapper">
+                    <div class="chart-bar" style="height: 55%;"></div>
+                    <span class="chart-label">S2</span>
+                </div>
+                <div class="chart-bar-wrapper">
+                    <div class="chart-bar" style="height: 45%;"></div>
+                    <span class="chart-label">S3</span>
+                </div>
+                <div class="chart-bar-wrapper">
+                    <div class="chart-bar" style="height: 68%;"></div>
+                    <span class="chart-label">S4</span>
+                </div>
+                <div class="chart-bar-wrapper">
+                    <div class="chart-bar" style="height: 58%;"></div>
+                    <span class="chart-label">S5</span>
+                </div>
+                <div class="chart-bar-wrapper">
+                    <div class="chart-bar" style="height: 86%;"></div>
+                    <span class="chart-label">S6</span>
+                </div>
+                <div class="chart-bar-wrapper">
+                    <div class="chart-bar" style="height: 100%;"></div>
+                    <span class="chart-label">S7</span>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <h3 class="section-title">Melhor Desempenho</h3>
+            <div class="performance-card">
+                <div class="performance-layout">
+                    <img src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=400&h=300&fit=crop"
+                        alt="Horta Orgânica" class="performance-thumbnail">
+                    <div class="performance-info">
+                        <h4 class="performance-title">Horta Orgânica em Casa</h4>
+                        <p class="performance-stats">2.341 views • R$ 234,10</p>
+                        <div class="performance-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 78%;"></div>
+                            </div>
+                            <span class="progress-percentage">+78%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/cliente-http.js"></script>
+    <script src="/js/roteiro.js?v=005"></script>
+    <script src="/js/acesso.js?v=004"></script>
+    <script src="/js/revisao-conteudos.js?v=004"></script>
+</body>
+
+</html>
